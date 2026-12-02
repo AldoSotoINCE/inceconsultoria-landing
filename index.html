@@ -1,10 +1,54 @@
 <!doctype html>
-<html lang="en">
+<html lang="es-MX" data-theme="light">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>INCE Consultoria</title>
+    <title>INCE Consultoría | Verificación eléctrica, de gas LP y de eficiencia energética en Tijuana</title>
+    <meta
+      name="description"
+      content="Unidad de verificación acreditada por EMA. Verificamos instalaciones eléctricas, de gas LP y eficiencia energética conforme a la NOM, con dictámenes de validez oficial en Tijuana, Baja California."
+    />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#171721" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="INCE Consultoría" />
+    <meta property="og:title" content="INCE Consultoría | Verificación eléctrica, de gas LP y de eficiencia energética" />
+    <meta property="og:description" content="Unidad de verificación acreditada por EMA. Dictámenes con validez oficial conforme a la NOM." />
+    <meta property="og:locale" content="es_MX" />
+    <link rel="icon" href="/favicon.ico" />
+    <script>
+      try {
+        var root = document.documentElement
+        var theme = localStorage.getItem('ince-theme')
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        }
+        root.dataset.theme = theme
+        var lang = localStorage.getItem('ince-lang')
+        if (lang !== 'es' && lang !== 'en') {
+          lang = (navigator.language || 'es').slice(0, 2) === 'en' ? 'en' : 'es'
+        }
+        root.lang = lang === 'en' ? 'en' : 'es-MX'
+      } catch (e) {}
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "INCE Consultoría, S.C.",
+        "description": "Unidad de verificación de instalaciones eléctricas, de gas LP y eficiencia energética conforme a la Norma Oficial Mexicana.",
+        "email": "info@inceconsultoria.com.mx",
+        "telephone": "+52 664 684 3379",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Calle Juan Escutia, Chulavista",
+          "postalCode": "22045",
+          "addressLocality": "Tijuana",
+          "addressRegion": "Baja California",
+          "addressCountry": "MX"
+        }
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
