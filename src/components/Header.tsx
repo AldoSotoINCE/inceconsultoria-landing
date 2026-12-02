@@ -69,7 +69,18 @@ export function Header() {
     if (!open) return
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
     document.addEventListener('keydown', onKey)
-    return () => document.removeEventListener('keydown', onKey)
+    // El panel va encima de la página: el fondo no debe desplazarse mientras está abierto.
+    const overflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    // Si la ventana pasa a escritorio con el panel abierto, se cierra.
+    const desktop = window.matchMedia('(min-width: 64rem)')
+    const onChange = () => desktop.matches && setOpen(false)
+    desktop.addEventListener('change', onChange)
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = overflow
+      desktop.removeEventListener('change', onChange)
+    }
   }, [open])
 
   return (
@@ -78,8 +89,8 @@ export function Header() {
         <div className="container topbar__row">
           <p>{t.nav.accredited}</p>
           <div className="topbar__tools">
-            <a href={site.phoneHref}>{site.phone}</a>
-            <a href={`mailto:${site.email}`}>{site.email}</a>
+            {site.phone && <a href={site.phoneHref}>{site.phone}</a>}
+            {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
             <LanguageSwitch />
             <ThemeButton />
           </div>
@@ -104,17 +115,25 @@ export function Header() {
             {t.nav.cta}
           </a>
 
-          <button type="button" className="menu-btn" aria-expanded={open} aria-controls="drawer" onClick={() => setOpen((v) => !v)}>
-            {open ? t.ui.close : t.ui.menu}
+          <button
+            type="button"
+            className={`menu-btn${open ? ' is-open' : ''}`}
+            aria-expanded={open}
+            aria-controls="drawer"
+            aria-label={open ? t.ui.close : t.ui.menu}
+            onClick={() => setOpen((v) => !v)}
+          >
+            <span className="menu-btn__bars" aria-hidden="true" />
           </button>
         </div>
 
-      {open && (
-        <div id="drawer" className="drawer">
+        {/* El panel y el fondo van encima de la página (no la empujan); siempre montados para poder animar. */}
+        <div className={`drawer-backdrop${open ? ' is-open' : ''}`} aria-hidden="true" onClick={() => setOpen(false)} />
+        <div id="drawer" className={`drawer${open ? ' is-open' : ''}`} inert={!open}>
           <div className="container">
             <nav aria-label={t.ui.mainNav}>
-              {links.map((id) => (
-                <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>
+              {links.map((id, i) => (
+                <a key={id} href={`#${id}`} style={{ '--i': i } as React.CSSProperties} onClick={() => setOpen(false)}>
                   {t.nav[id]}
                 </a>
               ))}
@@ -128,7 +147,6 @@ export function Header() {
             </a>
           </div>
         </div>
-      )}
       </header>
     </>
   )

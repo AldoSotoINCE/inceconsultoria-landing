@@ -13,8 +13,8 @@ function seen() {
 }
 
 /**
- * Aviso informativo: el sitio no usa cookies de rastreo, solo guarda idioma y tema.
- * No hay nada que aceptar o rechazar, así que basta con "Entendido".
+ * Aviso informativo: el sitio no usa cookies de análisis ni publicidad; guarda idioma y tema, y el mapa de Google
+ * de Contacto (que se carga solo) puede instalar sus propias cookies. No hay nada que aceptar o rechazar: basta con "Entendido".
  */
 export function CookieNotice() {
   const { t } = useI18n()

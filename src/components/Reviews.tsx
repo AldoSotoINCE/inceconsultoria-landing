@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { GoogleReview } from '../api'
-import { google, writeReviewUrl } from '../config'
+import { writeReviewUrl } from '../config'
 import { useI18n } from '../i18n/context'
 import { useGoogleReviews } from '../lib/reviews'
 import { RatingSummary } from './RatingSummary'
@@ -52,7 +52,6 @@ export function Reviews() {
   const data = useGoogleReviews(lang)
   if (!data || data.reviews.length === 0) return null
   const write = data.writeReviewUri || writeReviewUrl
-  const mapsUri = data.mapsUri || google.placeUrl
 
   return (
     <section id="reviews" className="section" aria-labelledby="reviews-title">
@@ -61,9 +60,9 @@ export function Reviews() {
           <h2 id="reviews-title" className="display">
             {r.title}
           </h2>
-          <RatingSummary data={{ ...data, mapsUri }} size="lg" />
+          <RatingSummary data={data} size="lg" />
           <div className="reviews-actions">
-            <a className="pill pill--soft" href={mapsUri} {...external}>
+            <a className="pill pill--soft" href={data.mapsUri} {...external}>
               {r.seeAll}
               <span className="sr-only"> {t.ui.newTab}</span>
             </a>

@@ -12,16 +12,16 @@ Estado al cierre de esta rama. Lo que falta es **conectar datos reales**; el dis
 ## Reseñas
 
 - UI hecha: `src/components/Reviews.tsx`, `RatingSummary.tsx`, `Stars.tsx` (título, calificación y botones a la izquierda; tarjetas en dos columnas a la derecha). Se oculta si no hay datos.
-- Datos: `fetchReviews` en `src/api.ts`. Dos orígenes, en este orden:
-  1. Directo a Places API (New) desde el navegador, si hay `VITE_GOOGLE_PLACES_KEY` + `VITE_GOOGLE_PLACE_ID` (caché de 1 h en `sessionStorage`).
-  2. Endpoint propio `VITE_REVIEWS_URL` (contrato en `docs/endpoint-resenas-google.md`).
-- **Decisión pendiente / recomendación:** no usar el modo directo en producción. La clave queda visible en el navegador (la restricción por referer se puede falsificar) y cada visita se cobra. Preferir el endpoint propio **con caché en el servidor** (una consulta a Google cada pocas horas) o un JSON generado en el build. Si se elige eso, quitar `fetchFromPlaces` y revertir el párrafo de reseñas en la política de cookies (`src/i18n/{es,en}.ts`, sección "Recursos y enlaces de terceros"), que hoy dice que el navegador consulta a Google directamente.
+- Datos: `fetchReviews` en `src/api.ts` lee **solo** del endpoint del backend (`VITE_REVIEWS_URL`, contrato en `docs/endpoint-resenas-google.md`). El backend consulta a Google y cachea; el front no lleva claves de Places ni llama a Google. Decisión tomada: se quitó la consulta directa desde el navegador.
+- Pendiente: implementar/desplegar ese endpoint (con caché en servidor y límite de peticiones) y configurar `VITE_REVIEWS_URL` en el hosting. La política de cookies ya dice que las reseñas las obtiene el servidor.
 - **Nunca** escribir reseñas a mano (regla en `CLAUDE.md`). `VITE_REVIEWS_MOCK=1` solo en desarrollo.
 
 ## Mapa
 
-- `src/components/MapEmbed.tsx`: fachada con dirección y botón "Ver mapa"; el iframe de Google solo se carga al pulsar (instala cookies).
-- Con `VITE_GOOGLE_PLACE_ID` + `VITE_GOOGLE_MAPS_EMBED_KEY` usa el embed oficial; sin ellos, el embed público por dirección. Pendiente: crear la clave de Maps Embed API (restringida por referer y solo a esa API) y configurar las variables en el hosting.
+- `src/components/LocationMap.tsx`, centrado con `VITE_MAP_LAT` y `VITE_MAP_LNG` (32.5040633, -117.0186794, tomadas del enlace del perfil). Se carga solo, sin pedir permiso (decisión del cliente) y las políticas lo explican (Google recibe la IP y puede instalar cookies).
+- **Con clave** (`VITE_GOOGLE_MAPS_KEY`): Maps JavaScript API, mapa interactivo con los colores por defecto de Google y marcador propio (la mascota) que se mueve con el mapa. **Falta crear la clave**: Google Cloud → habilitar solo “Maps JavaScript API” → clave restringida por referer HTTP al dominio del sitio (y `localhost` para desarrollo) → cuota diaria y alerta de presupuesto (la carga del mapa se cobra). Sin clave (o si Google la rechaza) cae al respaldo.
+- **Sin clave (respaldo)**: embed público de Google sin arrastre, con botones propios de acercar/alejar y el pin propio encima (el embed no permite cambiar su marcador ni su tarjeta).
+- Verificar que las coordenadas apunten al negocio y que `site.address` coincida con la de Maps.
 
 ## Otros pendientes conocidos
 

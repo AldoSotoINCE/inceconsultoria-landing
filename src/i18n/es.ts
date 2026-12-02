@@ -113,6 +113,7 @@ export const es = {
     phone: "Teléfono",
     address: "Ubicación",
     follow: "Redes sociales",
+    channels: "Canales de contacto",
     whatsappText: "Hola, necesito más información sobre una verificación."
   },
   reviews: {
@@ -129,60 +130,81 @@ export const es = {
   },
   map: {
     title: "Mapa con la ubicación de INCE Consultoría",
-    notice: "El mapa lo proporciona Google. Al cargarlo, Google recibe tu dirección IP y puede instalar cookies.",
-    load: "Ver mapa",
+    name: "INCE Consultoría",
+    directions: "Cómo llegar",
+    zoomIn: "Acercar el mapa",
+    zoomOut: "Alejar el mapa",
     open: "Abrir en Google Maps"
   },
-  form: {
+  quote: {
     title: "Solicita tu cotización",
-    stepOf: (n: number) => `Paso ${n} de 2`,
-    steps: ["Contacto", "Instalación"],
-    optional: "(opcional)",
-    name: "Nombre del solicitante",
+    progress: "Avance de la solicitud",
+    stepOf: (n: number, total: number) => `Paso ${n} de ${total}`,
+    steps: ["Nombre", "Contacto", "Norma", "Motivo", "Giro", "Descripción", "Revisión"],
+    questions: {
+      name: "¿A nombre de quién preparamos la cotización?",
+      contact: "¿Cómo podemos comunicarnos contigo?",
+      standard: "¿Qué norma necesitas verificar?",
+      reason: "¿Para qué necesitas la verificación?",
+      site: "¿Cuál es el giro de la instalación?",
+      description: "Describe brevemente la instalación.",
+      review: "Revisa tu solicitud y envíala."
+    },
+    hints: {
+      name: "Nombre de la persona o empresa que solicita el servicio.",
+      contact: "El celular es obligatorio; el correo es opcional.",
+      standard: "Si tienes dudas, lo definimos contigo al revisar tu solicitud.",
+      reason: "Elige una opción.",
+      site: "Elige una opción.",
+      description: "Cuéntanos qué instalación es y para qué la verificas. Si los tienes, agrega la carga estimada, la capacidad de la subestación o del tanque y los equipos de consumo.",
+      review: "Puedes corregir cualquier respuesta antes de enviarla."
+    },
     namePh: "Nombre y apellido",
     phone: "Celular",
-    phonePh: "664 000 0000",
+    phonePh: "(664) 000 0000",
     email: "Correo electrónico",
     emailPh: "correo@empresa.com",
-    reason: "Motivo de la solicitud",
+    optional: "(opcional)",
     reasons: { new: "Instalación nueva", internal: "Proceso interno", cfe: "Contratación en CFE", permits: "Permisos (Bomberos o Protección Civil)", other: "Otro" },
     reasonOther: "Especifica el motivo",
-    standard: "Norma a verificar",
-    standards: { electric: "Instalaciones eléctricas", gas: "Instalaciones de gas LP", energy: "Eficiencia energética" },
-    site: "Giro de la instalación",
-    sitePh: "Selecciona una opción",
+    standards: { electric: "Eléctrica", gas: "Gas LP", energy: "Eficiencia energética" },
     sites: { industry: "Industria", retail: "Local comercial", gasStation: "Gasolinera", daycare: "Guardería", food: "Preparación de alimentos y bebidas", office: "Oficinas", other: "Otro" },
     siteOther: "Especifica el giro",
-    description: "Descripción general de la instalación",
-    descriptionPh: "Ejemplo: carga estimada, capacidad de subestación, carga a contratar, capacidad de tanque, equipos de consumo…",
+    descriptionPh: "Ejemplo: Restaurante en Tijuana que necesita el dictamen eléctrico y de gas para su permiso de Protección Civil. Carga estimada de 30 kW, tanque de gas de 500 litros, estufa industrial y aire acondicionado.",
+    next: "Continuar",
+    save: "Guardar y volver a la revisión",
+    back: "Atrás",
+    edit: "Editar",
+    editLabel: (field: string) => `Editar ${field.toLowerCase()}`,
+    attachTitle: "Adjuntos",
+    attachText: "Opcional. Puedes enviar tu recibo de CFE y los planos de la instalación.",
     receipt: "Recibo de CFE",
     receiptHint: "PDF, JPG o PNG. Máximo 10 MB.",
-    hasPlans: "¿Cuentas con los planos del proyecto o la obra?",
-    yes: "Sí",
-    no: "No",
     plans: "Planos",
     plansHint: "PDF, JPG, PNG o DWG. Máximo 100 MB.",
+    pick: "Elegir archivo",
+    change: "Cambiar",
+    remove: "Quitar",
+    removeLabel: (file: string) => `Quitar ${file}`,
     consentPre: "He leído y acepto el ",
     consentLink: "aviso de privacidad",
     errors: {
-      required: "Campo obligatorio",
-      phone: "Ingresa un celular válido de 10 dígitos",
-      email: "Ingresa un correo válido",
-      size: (mb: number) => `El archivo debe pesar ${mb} MB o menos`,
-      type: "Formato de archivo no permitido",
-      plans: "Sube los planos o selecciona “No”",
-      consent: "Debes aceptar el aviso de privacidad"
+      required: "Este dato es obligatorio.",
+      choose: "Elige una opción para continuar.",
+      phone: "Ingresa un celular válido de 10 dígitos.",
+      email: "Ingresa un correo válido o deja el campo vacío.",
+      size: (mb: number) => `El archivo debe pesar ${mb} MB o menos.`,
+      type: "Formato de archivo no permitido.",
+      consent: "Para enviar la solicitud debes aceptar el aviso de privacidad."
     },
-    next: "Continuar",
-    back: "Atrás",
     submit: "Enviar solicitud",
     sending: "Enviando…",
     doneTitle: "Solicitud enviada",
     doneText: "Gracias por contactarnos. Revisaremos la información de tu instalación y nos pondremos en contacto contigo.",
     again: "Enviar otra solicitud",
-    failTitle: "No pudimos enviar tu solicitud",
-    failText: "Inténtalo de nuevo o escríbenos por WhatsApp.",
-    failCta: "Escribir por WhatsApp"
+    failTitle: "No pudimos enviar tu solicitud.",
+    failText: "Revisa tu conexión e inténtalo de nuevo.",
+    failCta: "También puedes escribirnos por WhatsApp."
   },
   footer: {
     legal: "Legal",
@@ -196,7 +218,7 @@ export const es = {
   privacy: {
     "title": "Aviso de privacidad",
     "close": "Cerrar",
-    "updated": "Última actualización: 01/12/2026",
+    "updated": "Última actualización: 02/12/2026",
     "sections": [
       {
         "title": "Unidad de verificación acreditada",
@@ -257,6 +279,12 @@ export const es = {
         ]
       },
       {
+        "title": "Servicios de terceros en este sitio web",
+        "body": [
+          "Este sitio web carga de forma automática, sin pedir tu permiso previo, el mapa de Google Maps de la sección Contacto. Al cargarlo, tu navegador se conecta a los servidores de Google, que reciben tu dirección IP y datos técnicos de tu navegador y pueden instalar sus propias cookies. Ese tratamiento lo realiza Google conforme a su propio aviso de privacidad y no INCE. Puedes consultar el detalle en nuestra Política de cookies."
+        ]
+      },
+      {
         "title": "¿Cómo puede conocer los cambios en este aviso de privacidad?",
         "body": [
           "El presente aviso de privacidad puede sufrir modificaciones, cambios o actualizaciones derivadas de nuevos requerimientos legales; de nuestras propias necesidades por los servicios que ofrecemos; de nuestras prácticas de privacidad; de cambios en nuestro modelo de negocio, o por otras causas.",
@@ -272,7 +300,7 @@ export const es = {
       {
         title: "Qué usamos",
         body: [
-          "Este sitio no instala cookies propias con fines de análisis, publicidad o seguimiento, ni carga servicios de terceros que lo hagan a menos que tú lo pidas, como el mapa de Google Maps.",
+          "Este sitio no instala cookies propias con fines de análisis, publicidad o seguimiento. Sí carga un servicio de terceros que puede instalar sus propias cookies: el mapa de Google Maps de la sección Contacto, que se carga de forma automática y sin pedirte permiso (ver más abajo).",
           "Solo usamos el almacenamiento local de tu navegador para recordar el idioma y el tema (claro u oscuro) que elegiste, y si ya cerraste este aviso. Esa información se queda en tu dispositivo y no se envía a INCE."
         ]
       },
@@ -280,8 +308,8 @@ export const es = {
         title: "Recursos y enlaces de terceros",
         body: [
           "Las tipografías (Inter y Manrope) se sirven desde nuestro propio sitio, por lo que cargarlas no envía tus datos a terceros.",
-          "El mapa de la sección Contacto es de Google Maps y no se carga al abrir la página: solo se muestra si pulsas «Ver mapa». En ese momento tu navegador se conecta a Google, que recibe tu dirección IP y puede instalar sus propias cookies.",
-          "Las reseñas y la calificación que mostramos son públicas y provienen de Google. Para mostrarlas, tu navegador consulta directamente a Google al abrir la página, por lo que Google recibe tu dirección IP y datos técnicos de tu navegador; esa consulta no instala cookies. Las fotos de perfil de quienes escribieron las reseñas también se cargan desde servidores de Google.",
+          "El mapa de la sección Contacto es de Google Maps y se carga automáticamente, sin pedirte permiso, cuando esa parte de la página está por mostrarse en tu pantalla. Al cargarlo, tu navegador se conecta a los servidores de Google, que reciben tu dirección IP y datos técnicos de tu navegador y pueden instalar sus propias cookies. Esas cookies y ese tratamiento son de Google y se rigen por su propia política; INCE no los controla. Si no quieres que esto ocurra, puedes bloquear las cookies de terceros en tu navegador o evitar desplazarte hasta la sección Contacto.",
+          "Las reseñas y la calificación que mostramos son públicas y provienen de Google. Las obtenemos desde nuestro servidor, por lo que ver esa sección no envía tus datos a Google; las fotos de perfil de quienes escribieron las reseñas se cargan desde servidores de Google.",
           "Los enlaces a WhatsApp, Google Maps y nuestras redes sociales te llevan a servicios de terceros que se rigen por sus propias políticas de privacidad y de cookies."
         ]
       },
@@ -292,7 +320,7 @@ export const es = {
         ]
       }
     ],
-    banner: "Este sitio no usa cookies de rastreo. Solo guardamos en tu navegador tu idioma y tema.",
+    banner: "Este sitio no usa cookies de análisis ni publicidad. Guardamos tu idioma y tema, y el mapa de Google de la sección Contacto se carga solo y puede instalar sus propias cookies.",
     accept: "Entendido",
     more: "Política de cookies"
   }

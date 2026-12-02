@@ -115,6 +115,7 @@ export const en: Dict = {
     phone: "Phone",
     address: "Location",
     follow: "Social media",
+    channels: "Contact channels",
     whatsappText: "Hello, I need more information about a verification."
   },
   reviews: {
@@ -131,60 +132,81 @@ export const en: Dict = {
   },
   map: {
     title: "Map showing the location of INCE Consultoría",
-    notice: "The map is provided by Google. When it loads, Google receives your IP address and may set cookies.",
-    load: "Show map",
+    name: "INCE Consultoría",
+    directions: "Get directions",
+    zoomIn: "Zoom in",
+    zoomOut: "Zoom out",
     open: "Open in Google Maps"
   },
-  form: {
+  quote: {
     title: "Request your quote",
-    stepOf: (n: number) => `Step ${n} of 2`,
-    steps: ["Contact", "Installation"],
-    optional: "(optional)",
-    name: "Applicant name",
+    progress: "Request progress",
+    stepOf: (n: number, total: number) => `Step ${n} of ${total}`,
+    steps: ["Name", "Contact", "Standard", "Reason", "Premises", "Description", "Review"],
+    questions: {
+      name: "Who should we prepare the quote for?",
+      contact: "How can we reach you?",
+      standard: "Which standard do you need verified?",
+      reason: "What do you need the verification for?",
+      site: "What type of premises is it?",
+      description: "Briefly describe the installation.",
+      review: "Review your request and send it."
+    },
+    hints: {
+      name: "Name of the person or company requesting the service.",
+      contact: "A mobile number is required; email is optional.",
+      standard: "If you are unsure, we will define it with you when we review your request.",
+      reason: "Choose an option.",
+      site: "Choose an option.",
+      description: "Tell us what the installation is and why you need it verified. If you have them, add the estimated load, the substation or tank capacity and the consumption equipment.",
+      review: "You can correct any answer before sending."
+    },
     namePh: "First and last name",
     phone: "Mobile phone",
-    phonePh: "664 000 0000",
+    phonePh: "(664) 000 0000",
     email: "Email",
     emailPh: "email@company.com",
-    reason: "Reason for the request",
+    optional: "(optional)",
     reasons: { new: "New installation", internal: "Internal process", cfe: "CFE service contract", permits: "Permits (Fire Department or Civil Protection)", other: "Other" },
     reasonOther: "Specify the reason",
-    standard: "Standard to verify",
-    standards: { electric: "Electrical installations", gas: "LP gas installations", energy: "Energy efficiency" },
-    site: "Type of premises",
-    sitePh: "Select an option",
+    standards: { electric: "Electrical", gas: "LP gas", energy: "Energy efficiency" },
     sites: { industry: "Industry", retail: "Retail space", gasStation: "Gas station", daycare: "Daycare", food: "Food and beverage preparation", office: "Offices", other: "Other" },
     siteOther: "Specify the type",
-    description: "General description of the installation",
-    descriptionPh: "Example: estimated load, substation capacity, load to contract, tank capacity, consumption equipment…",
+    descriptionPh: "Example: Restaurant in Tijuana that needs the electrical and gas certificates for its Civil Protection permit. Estimated load of 30 kW, 500-liter gas tank, industrial stove and air conditioning.",
+    next: "Continue",
+    save: "Save and return to review",
+    back: "Back",
+    edit: "Edit",
+    editLabel: (field: string) => `Edit ${field.toLowerCase()}`,
+    attachTitle: "Attachments",
+    attachText: "Optional. You can send your CFE bill and the installation plans.",
     receipt: "CFE bill",
     receiptHint: "PDF, JPG or PNG. Max. 10 MB.",
-    hasPlans: "Do you have the plans of the project or building?",
-    yes: "Yes",
-    no: "No",
     plans: "Plans",
     plansHint: "PDF, JPG, PNG or DWG. Max. 100 MB.",
+    pick: "Choose file",
+    change: "Change",
+    remove: "Remove",
+    removeLabel: (file: string) => `Remove ${file}`,
     consentPre: "I have read and accept the ",
     consentLink: "privacy notice",
     errors: {
-      required: "Required field",
-      phone: "Enter a valid 10-digit mobile number",
-      email: "Enter a valid email",
-      size: (mb: number) => `The file must be ${mb} MB or smaller`,
-      type: "File format not allowed",
-      plans: "Upload the plans or select “No”",
-      consent: "You must accept the privacy notice"
+      required: "This field is required.",
+      choose: "Choose an option to continue.",
+      phone: "Enter a valid 10-digit mobile number.",
+      email: "Enter a valid email or leave the field empty.",
+      size: (mb: number) => `The file must be ${mb} MB or smaller.`,
+      type: "File format not allowed.",
+      consent: "You must accept the privacy notice to send the request."
     },
-    next: "Continue",
-    back: "Back",
     submit: "Send request",
     sending: "Sending…",
     doneTitle: "Request sent",
     doneText: "Thank you for contacting us. We will review your installation's information and get in touch with you.",
     again: "Send another request",
-    failTitle: "We couldn't send your request",
-    failText: "Please try again or message us on WhatsApp.",
-    failCta: "Message on WhatsApp"
+    failTitle: "We couldn't send your request.",
+    failText: "Check your connection and try again.",
+    failCta: "You can also message us on WhatsApp."
   },
   footer: {
     legal: "Legal",
@@ -198,7 +220,7 @@ export const en: Dict = {
   privacy: {
     "title": "Privacy notice",
     "close": "Close",
-    "updated": "Last updated: December 1, 2026",
+    "updated": "Last updated: December 2, 2026",
     "sections": [
       {
         "title": "Accredited verification unit",
@@ -259,6 +281,12 @@ export const en: Dict = {
         ]
       },
       {
+        "title": "Third-party services on this website",
+        "body": [
+          "This website automatically loads, without asking for your prior permission, the Google Maps map in the Contact section. When it loads, your browser connects to Google's servers, which receive your IP address and technical browser data and may set their own cookies. That processing is carried out by Google under its own privacy notice and not by INCE. You can find the details in our Cookie policy."
+        ]
+      },
+      {
         "title": "How will you learn about changes to this privacy notice?",
         "body": [
           "This privacy notice may be modified, changed or updated due to new legal requirements, our own needs regarding the services we offer, our privacy practices, changes in our business model, or other causes.",
@@ -274,7 +302,7 @@ export const en: Dict = {
       {
         title: "What we use",
         body: [
-          "This site does not set first-party cookies for analytics, advertising or tracking, nor does it load third-party services that do so unless you ask for them, such as the Google Maps map.",
+          "This site does not set first-party cookies for analytics, advertising or tracking. It does load a third-party service that may set its own cookies: the Google Maps map in the Contact section, which loads automatically and without asking for your permission (see below).",
           "We only use your browser's local storage to remember the language and theme (light or dark) you chose, and whether you already dismissed this notice. That information stays on your device and is not sent to INCE."
         ]
       },
@@ -282,8 +310,8 @@ export const en: Dict = {
         title: "Third-party resources and links",
         body: [
           "The site fonts (Inter and Manrope) are served from our own site, so loading them does not send your data to third parties.",
-          'The map in the Contact section is from Google Maps and does not load when you open the page: it only appears if you press "Show map". At that point your browser connects to Google, which receives your IP address and may set its own cookies.',
-          "The reviews and rating we display are public and come from Google. To display them, your browser queries Google directly when the page loads, so Google receives your IP address and technical browser data; that request does not set cookies. The reviewers' profile photos are also loaded from Google servers.",
+          "The map in the Contact section is from Google Maps and loads automatically, without asking for your permission, when that part of the page is about to appear on your screen. When it loads, your browser connects to Google's servers, which receive your IP address and technical browser data and may set their own cookies. Those cookies and that processing belong to Google and are governed by its own policy; INCE does not control them. If you do not want this to happen, you can block third-party cookies in your browser or avoid scrolling to the Contact section.",
+          "The reviews and rating we display are public and come from Google. We fetch them from our server, so viewing that section does not send your data to Google; the profile photos of the reviewers are loaded from Google servers.",
           "Links to WhatsApp, Google Maps and our social networks take you to third-party services governed by their own privacy and cookie policies."
         ]
       },
@@ -294,7 +322,7 @@ export const en: Dict = {
         ]
       }
     ],
-    banner: "This site does not use tracking cookies. We only store your language and theme in your browser.",
+    banner: "This site does not use analytics or advertising cookies. We store your language and theme, and the Google map in the Contact section loads on its own and may set its own cookies.",
     accept: "Got it",
     more: "Cookie policy"
   }

@@ -27,14 +27,16 @@ export function Footer() {
           </ul>
         </nav>
 
-        <div>
-          <h2>{footer.contact}</h2>
-          <address>
-            <a href={`mailto:${site.email}`}>{site.email}</a>
-            <a href={site.phoneHref}>{site.phone}</a>
-            <span>{site.address}</span>
-          </address>
-        </div>
+        {(site.email || site.phone || site.address) && (
+          <div>
+            <h2>{footer.contact}</h2>
+            <address>
+              {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
+              {site.phone && <a href={site.phoneHref}>{site.phone}</a>}
+              {site.address && <span>{site.address}</span>}
+            </address>
+          </div>
+        )}
       </div>
 
       <div className="legal">

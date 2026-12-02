@@ -72,11 +72,10 @@ const REVEAL = [
   '.reason',
   '.faq-item',
   '.review',
-  '.map-embed',
   '.facts > div',
-  '.contact-list > div',
-  '.social',
-  '.block',
+  '.quote',
+  '.reach > div',
+  '.locale > *',
   '.footer-grid > *',
 ].join(',')
 

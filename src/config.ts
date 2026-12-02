@@ -1,44 +1,54 @@
-const apiUrl = import.meta.env.VITE_API_URL ?? (import.meta.env.DEV ? 'http://127.0.0.1:8000' : '')
+const env = import.meta.env
+
+// Todos los datos de contacto vienen de variables de entorno (ver .env.example).
+// Si una variable falta queda vacía y la interfaz oculta ese dato.
+const digits = (v: string) => v.replace(/\D/g, '')
+/** 526646843379 → "664 684 3379" (últimos 10 dígitos). */
+const national = (v: string) => {
+  const d = digits(v).slice(-10)
+  return d.length === 10 ? `${d.slice(0, 3)} ${d.slice(3, 6)} ${d.slice(6)}` : v
+}
+
+const phoneNumber: string = env.VITE_PHONE_NUMBER ?? ''
+const whatsappNumber: string = env.VITE_WHATSAPP_NUMBER ?? ''
 
 export const site = {
-  apiUrl,
-  endpoint: '/api/verificacion/send-email-service-request/',
-  whatsapp: import.meta.env.VITE_WHATSAPP_NUMBER ?? '526644104450',
-  whatsappLabel: '664 410 4450',
-  phone: '664 684 3379',
-  phoneHref: 'tel:+526646843379',
-  email: 'info@inceconsultoria.com.mx',
-  address: 'Calle Juan Escutia, Chulavista, 22045, Tijuana, Baja California',
+  apiUrl: env.VITE_API_URL ?? (env.DEV ? 'http://127.0.0.1:8000' : ''),
+  endpoint: env.VITE_API_ENDPOINT ?? '',
+  whatsapp: digits(whatsappNumber),
+  whatsappLabel: digits(whatsappNumber) ? national(whatsappNumber) : '',
+  phone: digits(phoneNumber) ? national(phoneNumber) : '',
+  phoneHref: digits(phoneNumber) ? `tel:+${digits(phoneNumber)}` : '',
+  email: env.VITE_EMAIL ?? '',
+  address: env.VITE_ADDRESS ?? '',
+  /** Solo se muestran las redes que tengan URL configurada. */
   social: [
-    { name: 'Instagram', href: 'https://www.instagram.com/ince_tj/' },
-    { name: 'Facebook', href: 'https://www.facebook.com/INCETJ' },
-    { name: 'LinkedIn', href: 'https://www.linkedin.com/in/ince-ingenier%C3%ADa-770372220/' },
-    { name: 'TikTok', href: 'https://www.tiktok.com/@inceingenieria' },
-  ],
+    { name: 'Instagram', href: env.VITE_SOCIAL_INSTAGRAM ?? '' },
+    { name: 'Facebook', href: env.VITE_SOCIAL_FACEBOOK ?? '' },
+    { name: 'LinkedIn', href: env.VITE_SOCIAL_LINKEDIN ?? '' },
+    { name: 'TikTok', href: env.VITE_SOCIAL_TIKTOK ?? '' },
+  ].filter((s) => s.href),
 }
 
 /**
- * Google: mapa y reseñas. Todo es opcional; sin estas variables el sitio funciona igual.
- * - placeId + embedKey: mapa oficial (Maps Embed API) con el negocio marcado.
- *   Sin ellos, el mapa usa el embed público de Google buscando la dirección.
- * - placesKey + placeId: reseñas leídas directo de Places API (New) desde el navegador, sin backend.
- * - reviewsUrl: endpoint propio que devuelve calificación y reseñas (ver docs/endpoint-resenas-google.md).
+ * Google: reseñas y enlaces. Todo es opcional; sin estas variables el sitio funciona igual.
+ * - placeId: solo para el enlace "Escribir una reseña".
+ * - mapsKey: mapa con marcador y estilo propios (Maps JavaScript API). Sin ella se usa el embed público, sin interacción.
+ * - reviewsUrl: endpoint del backend que devuelve calificación y reseñas (ver docs/endpoint-resenas-google.md).
  *   Sin él, no se muestran reseñas.
  */
 export const google = {
   placeId: import.meta.env.VITE_GOOGLE_PLACE_ID ?? '',
-  embedKey: import.meta.env.VITE_GOOGLE_MAPS_EMBED_KEY ?? '',
-  /** Clave pública de Places API (New), restringida por dominio, para leer reseñas directo desde el navegador. */
-  placesKey: import.meta.env.VITE_GOOGLE_PLACES_KEY ?? '',
   reviewsUrl: import.meta.env.VITE_REVIEWS_URL ?? '',
-  /** Perfil de INCE en Google Maps (de aquí salen "Leer en Google Maps" y la calificación). */
-  placeUrl: 'https://www.google.com/maps/place/Ince+Consultor%C3%ADa+S.C./@32.5040633,-117.0212543,17z/data=!4m6!3m5!1s0x80d947ff3317ebf5:0xed51cacc40469919!8m2!3d32.5040633!4d-117.0186794!16s%2Fg%2F1tk63dlq',
+  /** Clave pública de Maps JavaScript API (restringida por dominio). Con ella el mapa es interactivo y con marcador propio. */
+  mapsKey: import.meta.env.VITE_GOOGLE_MAPS_KEY ?? '',
 }
 
-export const mapEmbedUrl = (lang: string) =>
-  google.placeId && google.embedKey
-    ? `https://www.google.com/maps/embed/v1/place?key=${google.embedKey}&q=place_id:${google.placeId}&language=${lang}`
-    : `https://www.google.com/maps?q=${encodeURIComponent(site.address)}&hl=${lang}&z=16&output=embed`
+/** Coordenadas del negocio para el mapa. Sin ellas no se muestra el mapa. */
+const lat = Number.parseFloat(import.meta.env.VITE_MAP_LAT ?? '')
+const lng = Number.parseFloat(import.meta.env.VITE_MAP_LNG ?? '')
+export const mapPoint = Number.isFinite(lat) && Number.isFinite(lng) ? { lat, lng } : null
+export const hasMap = mapPoint !== null
 
 export const writeReviewUrl = google.placeId ? `https://search.google.com/local/writereview?placeid=${google.placeId}` : ''
 
@@ -49,6 +59,26 @@ export const legalPaths = {
 } as const
 
 export const whatsappUrl = (text: string) =>
-  `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`
+  site.whatsapp ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}` : ''
 
-export const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address)}`
+/** Zoom del mapa incrustado. */
+export const MAP_ZOOM = 16
+
+/**
+ * Mapa de Google incrustado (embed público, sin clave). `q` marca el negocio y `ll` fija el centro de la vista,
+ * que puede estar desplazado para que el negocio caiga donde queramos dentro del marco.
+ */
+export const mapEmbedUrl = (lang: string, center: { lat: number; lng: number } | null = mapPoint, zoom = MAP_ZOOM) =>
+  mapPoint && center
+    ? `https://www.google.com/maps?ll=${center.lat},${center.lng}&hl=${lang}&z=${zoom}&output=embed`
+    : ''
+
+/** Abrir el lugar en Google Maps (solo cuando la persona pulsa el enlace). */
+export const mapsUrl = mapPoint
+  ? `https://www.google.com/maps/search/?api=1&query=${mapPoint.lat},${mapPoint.lng}`
+  : site.address
+    ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address)}`
+    : ''
+
+/** Cómo llegar: indicaciones en Google Maps hacia el negocio. */
+export const directionsUrl = mapPoint ? `https://www.google.com/maps/dir/?api=1&destination=${mapPoint.lat},${mapPoint.lng}` : ''

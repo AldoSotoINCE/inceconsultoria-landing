@@ -26,5 +26,4 @@ export const SITES = [
 export const RECEIPT_RULES = { exts: ['.pdf', '.jpg', '.jpeg', '.png'], maxMb: 10 }
 export const PLANS_RULES = { exts: ['.pdf', '.jpg', '.jpeg', '.png', '.dwg'], maxMb: 100 }
 
-export const PHONE_RE = /^(?:\d{10}|\d{3}[-\s]?\d{3}[-\s]?\d{4})$/
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/

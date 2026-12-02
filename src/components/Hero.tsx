@@ -1,5 +1,5 @@
 import { useState, type CSSProperties } from 'react'
-import { whatsappUrl } from '../config'
+import { site, whatsappUrl } from '../config'
 import { useI18n } from '../i18n/context'
 import { prefersReducedMotion } from '../lib/motion'
 import { Typewriter } from './Typewriter'
@@ -33,10 +33,12 @@ export function Hero() {
             <a className="pill pill--fill pill--lg" href="#contact">
               {hero.primary}
             </a>
-            <a className="text-link" href={whatsappUrl(hero.whatsappText)} target="_blank" rel="noopener noreferrer">
-              {hero.secondary}
-              <span className="sr-only"> {t.ui.newTab}</span>
-            </a>
+            {site.whatsapp && (
+              <a className="text-link" href={whatsappUrl(hero.whatsappText)} target="_blank" rel="noopener noreferrer">
+                {hero.secondary}
+                <span className="sr-only"> {t.ui.newTab}</span>
+              </a>
+            )}
           </div>
 
           <div className="hero-stage">
