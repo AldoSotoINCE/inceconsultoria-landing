@@ -1,28 +1,39 @@
-import WhatsappBubble from "./components/WhatsappBubble"
-import AboutUs from "./pages/AboutUs"
-import ContactMe from "./pages/ContactMe"
-import Footer from "./pages/Footer"
-import Hero from "./pages/Hero"
-import HowWeWork from "./pages/HowWeWork"
-import NavBar from "./pages/NavBar"
-import Services from "./pages/Services"
-import WhyChooseUs from "./pages/WhyChooseUs"
+import { About } from './components/About'
+import { Contact } from './components/Contact'
+import { CookieNotice } from './components/CookieNotice'
+import { Faq } from './components/Faq'
+import { Footer } from './components/Footer'
+import { Header } from './components/Header'
+import { Hero } from './components/Hero'
+import { Process } from './components/Process'
+import { Reviews } from './components/Reviews'
+import { Services } from './components/Services'
+import { Why } from './components/Why'
+import { useI18n } from './i18n/context'
+import { useScrollReveal } from './lib/motion'
 
-function App() {
+export default function App() {
+  const { t } = useI18n()
+  useScrollReveal()
 
   return (
     <>
-        <NavBar/>
-        <Hero/>
-        <Services/>
-        <AboutUs/>
-        <HowWeWork/>
-        <WhyChooseUs/>
-        <ContactMe/>
-        <Footer/>
-        <WhatsappBubble/>
+      <a className="skip" href="#main">
+        {t.ui.skip}
+      </a>
+      <Header />
+      <main id="main">
+        <Hero />
+        <Services />
+        <About />
+        <Process />
+        <Why />
+        <Reviews />
+        <Faq />
+        <Contact />
+      </main>
+      <Footer />
+      <CookieNotice />
     </>
   )
 }
-
-export default App
