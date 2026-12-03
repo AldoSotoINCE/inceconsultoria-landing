@@ -122,7 +122,6 @@ export const en: Dict = {
     count: (n: number) => n === 1 ? "1 review on Google" : `${n} reviews on Google`,
     ratingLabel: (r: string, n: number) => `Rated ${r} out of 5 on Google, ${n} ${n === 1 ? "review" : "reviews"}`,
     starsLabel: (r: number) => `${r} out of 5 stars`,
-    seeAll: "Read on Google Maps",
     write: "Write a review",
     readMore: "Read more",
     readLess: "Read less",
@@ -298,7 +297,7 @@ export const en: Dict = {
         body: [
           "The site fonts (Inter and Manrope) are served from our own site, so loading them does not send your data to third parties.",
           "The reviews and rating we display are public and come from Google. We fetch them from our server, so viewing that section does not send your data to Google; the profile photos of the reviewers are loaded from Google servers.",
-          "Links to WhatsApp, Google Maps and our social networks take you to third-party services governed by their own privacy and cookie policies."
+          "Links to WhatsApp, Google (to write a review) and our social networks take you to third-party services governed by their own privacy and cookie policies."
         ]
       },
       {

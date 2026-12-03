@@ -16,10 +16,7 @@ export function RatingSummary({ data, size = 'md' }: { data: GoogleReviews; size
       </span>
       <div>
         <Stars rating={data.rating} label={r.ratingLabel(value, data.count)} size={size === 'lg' ? 'md' : 'sm'} />
-        <a className="rating-summary__count" href={data.mapsUri} target="_blank" rel="noopener noreferrer">
-          {r.count(data.count)}
-          <span className="sr-only"> {t.ui.newTab}</span>
-        </a>
+        <span className="rating-summary__count">{r.count(data.count)}</span>
       </div>
     </div>
   )

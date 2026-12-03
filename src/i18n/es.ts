@@ -120,7 +120,6 @@ export const es = {
     count: (n: number) => n === 1 ? "1 reseña en Google" : `${n} reseñas en Google`,
     ratingLabel: (r: string, n: number) => `Calificación de ${r} de 5 en Google, ${n} ${n === 1 ? "reseña" : "reseñas"}`,
     starsLabel: (r: number) => `${r} de 5 estrellas`,
-    seeAll: "Leer en Google Maps",
     write: "Escribir una reseña",
     readMore: "Leer más",
     readLess: "Leer menos",
@@ -296,7 +295,7 @@ export const es = {
         body: [
           "Las tipografías (Inter y Manrope) se sirven desde nuestro propio sitio, por lo que cargarlas no envía tus datos a terceros.",
           "Las reseñas y la calificación que mostramos son públicas y provienen de Google. Las obtenemos desde nuestro servidor, por lo que ver esa sección no envía tus datos a Google; las fotos de perfil de quienes escribieron las reseñas se cargan desde servidores de Google.",
-          "Los enlaces a WhatsApp, Google Maps y nuestras redes sociales te llevan a servicios de terceros que se rigen por sus propias políticas de privacidad y de cookies."
+          "Los enlaces a WhatsApp, Google (para escribir una reseña) y nuestras redes sociales te llevan a servicios de terceros que se rigen por sus propias políticas de privacidad y de cookies."
         ]
       },
       {

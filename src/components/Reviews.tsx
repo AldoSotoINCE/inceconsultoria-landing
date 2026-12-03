@@ -61,18 +61,14 @@ export function Reviews() {
             {r.title}
           </h2>
           <RatingSummary data={data} size="lg" />
-          <div className="reviews-actions">
-            <a className="pill pill--soft" href={data.mapsUri} {...external}>
-              {r.seeAll}
-              <span className="sr-only"> {t.ui.newTab}</span>
-            </a>
-            {write && (
+          {write && (
+            <div className="reviews-actions">
               <a className="pill pill--soft" href={write} {...external}>
                 {r.write}
                 <span className="sr-only"> {t.ui.newTab}</span>
               </a>
-            )}
-          </div>
+            </div>
+          )}
         </div>
 
         <div>

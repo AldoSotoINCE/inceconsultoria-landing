@@ -30,6 +30,7 @@ export interface GoogleReview {
 export interface GoogleReviews {
   rating: number
   count: number
+  /** Lo manda el backend, pero el sitio no enlaza al perfil de Google Maps (muestra la dirección). */
   mapsUri: string
   writeReviewUri?: string
   reviews: GoogleReview[]
