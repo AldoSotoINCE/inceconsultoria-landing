@@ -524,7 +524,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: var(--head-weight); 
 .quote-consent a { font-weight: 600; color: var(--link); text-underline-offset: 3px; }
 
 /* Verificación humana (Turnstile): vacía casi siempre; solo ocupa lugar si Cloudflare muestra su casilla. */
-.quote-human:not(:empty) { margin-top: 1.25rem; }
+.quote-human:not(:empty) { margin-top: 1.25rem; min-height: 65px; }
 .quote-alert { margin-top: 1.25rem; font-size: 0.9375rem; color: var(--text); }
 .quote-alert__title { font-weight: 700; color: var(--sheet-error); }
 .quote-alert a { font-weight: 600; color: var(--link); text-underline-offset: 3px; }

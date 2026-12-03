@@ -7,6 +7,7 @@ export interface TurnstileOptions {
   sitekey: string
   action: string
   appearance: 'always' | 'execute' | 'interaction-only'
+  size: 'normal' | 'flexible' | 'compact'
   theme: 'light' | 'dark' | 'auto'
   language: string
   callback: (token: string) => void

@@ -5,7 +5,7 @@ import { useTheme } from '../theme/context'
 
 /**
  * Verificación humana de Cloudflare Turnstile en la revisión del asistente.
- * Modo "interaction-only": casi siempre es invisible y solo aparece una casilla si Cloudflare tiene dudas.
+ * La casilla de Cloudflare siempre se ve ("always") y ocupa el ancho de la hoja; casi siempre se marca sola y solo pide clic si Cloudflare tiene dudas.
  * El token dura 300 s y sirve una sola vez: Cloudflare lo renueva solo al vencer y, tras cada envío, se pide `reset()`.
  */
 
@@ -42,7 +42,8 @@ export function HumanCheck({ ref }: { ref: Ref<HumanCheckHandle> }) {
         widget.current = api.render(box.current, {
           sitekey: turnstileSiteKey,
           action: 'cotizacion',
-          appearance: 'interaction-only',
+          appearance: 'always',
+          size: 'flexible',
           theme,
           language: lang,
           callback: settle,
