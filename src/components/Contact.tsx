@@ -1,12 +1,11 @@
-import { hasMap, mapsUrl, site, whatsappUrl } from '../config'
+import { site, whatsappUrl } from '../config'
 import { useI18n } from '../i18n/context'
-import { LocationMap } from './LocationMap'
 import { SocialIcon } from './SocialIcon'
 import { QuoteWizard } from './QuoteWizard'
 
 /**
  * Contacto en azul profundo y a todo el ancho: cabecera, asistente de cotización
- * (una pregunta a la vez), franja de canales y banda de ubicación con mapa.
+ * (una pregunta a la vez), franja de canales y redes sociales.
  * Cada dato de contacto sale de `site` y se oculta si falta.
  */
 export function Contact() {
@@ -19,8 +18,6 @@ export function Contact() {
     { label: c.email, value: site.email, href: `mailto:${site.email}`, newTab: false },
     { label: c.phone, value: site.phone, href: site.phoneHref, newTab: false },
   ].filter((ch) => ch.value)
-
-  const hasPlace = !!site.address || site.social.length > 0 || !!hasMap
 
   return (
     <section id="contact" className="section section--ink contact" aria-labelledby="contact-title">
@@ -53,39 +50,20 @@ export function Contact() {
           </dl>
         )}
 
-        {hasPlace && (
+        {site.social.length > 0 && (
           <div className="locale">
-            <div className="locale__text">
-              {site.address && (
-                <>
-                  <h3 className="locale__label">{c.address}</h3>
-                  <address className="locale__address">{site.address}</address>
-                  {!hasMap && mapsUrl && (
-                    <a className="locale__link" href={mapsUrl} {...external}>
-                      {t.map.open}
-                      <span className="sr-only"> {t.ui.newTab}</span>
-                    </a>
-                  )}
-                </>
-              )}
-              {site.social.length > 0 && (
-                <>
-                  <h3 className="locale__label">{c.follow}</h3>
-                  <ul className="locale__social">
-                    {site.social.map((s) => (
-                      <li key={s.name}>
-                        <a href={s.href} {...external}>
-                          <SocialIcon name={s.name} />
-                          {s.name}
-                          <span className="sr-only"> {t.ui.newTab}</span>
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </>
-              )}
-            </div>
-            {hasMap && <LocationMap />}
+            <h3 className="locale__label">{c.follow}</h3>
+            <ul className="locale__social">
+              {site.social.map((s) => (
+                <li key={s.name}>
+                  <a href={s.href} {...external}>
+                    <SocialIcon name={s.name} />
+                    {s.name}
+                    <span className="sr-only"> {t.ui.newTab}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         )}
       </div>

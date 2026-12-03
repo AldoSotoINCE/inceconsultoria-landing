@@ -113,7 +113,6 @@ export const en: Dict = {
     whatsapp: "WhatsApp",
     email: "Email",
     phone: "Phone",
-    address: "Location",
     follow: "Social media",
     channels: "Contact channels",
     whatsappText: "Hello, I need more information about a verification."
@@ -129,14 +128,6 @@ export const en: Dict = {
     readLess: "Read less",
     translated: "Translated by Google",
     source: "Google Maps reviews"
-  },
-  map: {
-    title: "Map showing the location of INCE Consultoría",
-    name: "INCE Consultoría",
-    directions: "Get directions",
-    zoomIn: "Zoom in",
-    zoomOut: "Zoom out",
-    open: "Open in Google Maps"
   },
   quote: {
     title: "Request your quote",
@@ -222,7 +213,7 @@ export const en: Dict = {
   privacy: {
     "title": "Privacy notice",
     "close": "Close",
-    "updated": "Last updated: December 2, 2026",
+    "updated": "Last updated: December 3, 2026",
     "sections": [
       {
         "title": "Accredited verification unit",
@@ -283,12 +274,6 @@ export const en: Dict = {
         ]
       },
       {
-        "title": "Third-party services on this website",
-        "body": [
-          "This website automatically loads, without asking for your prior permission, the Google Maps map in the Contact section. When it loads, your browser connects to Google's servers, which receive your IP address and technical browser data and may set their own cookies. That processing is carried out by Google under its own privacy notice and not by INCE. You can find the details in our Cookie policy."
-        ]
-      },
-      {
         "title": "How will you learn about changes to this privacy notice?",
         "body": [
           "This privacy notice may be modified, changed or updated due to new legal requirements, our own needs regarding the services we offer, our privacy practices, changes in our business model, or other causes.",
@@ -304,7 +289,7 @@ export const en: Dict = {
       {
         title: "What we use",
         body: [
-          "This site does not set first-party cookies for analytics, advertising or tracking. It does load a third-party service that may set its own cookies: the Google Maps map in the Contact section, which loads automatically and without asking for your permission (see below).",
+          "This site does not set cookies for analytics, advertising or tracking.",
           "We only use your browser's local storage to remember the language and theme (light or dark) you chose, and whether you already dismissed this notice. That information stays on your device and is not sent to INCE."
         ]
       },
@@ -312,7 +297,6 @@ export const en: Dict = {
         title: "Third-party resources and links",
         body: [
           "The site fonts (Inter and Manrope) are served from our own site, so loading them does not send your data to third parties.",
-          "The map in the Contact section is from Google Maps and loads automatically, without asking for your permission, when that part of the page is about to appear on your screen. When it loads, your browser connects to Google's servers, which receive your IP address and technical browser data and may set their own cookies. Those cookies and that processing belong to Google and are governed by its own policy; INCE does not control them. If you do not want this to happen, you can block third-party cookies in your browser or avoid scrolling to the Contact section.",
           "The reviews and rating we display are public and come from Google. We fetch them from our server, so viewing that section does not send your data to Google; the profile photos of the reviewers are loaded from Google servers.",
           "Links to WhatsApp, Google Maps and our social networks take you to third-party services governed by their own privacy and cookie policies."
         ]
@@ -324,7 +308,7 @@ export const en: Dict = {
         ]
       }
     ],
-    banner: "This site does not use analytics or advertising cookies. We store your language and theme, and the Google map in the Contact section loads on its own and may set its own cookies.",
+    banner: "This site does not use analytics or advertising cookies. We only store the language and theme you chose in your browser.",
     accept: "Got it",
     more: "Cookie policy"
   }

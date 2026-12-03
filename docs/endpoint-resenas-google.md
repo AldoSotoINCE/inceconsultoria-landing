@@ -40,7 +40,7 @@ La landing ya tiene implementados la calificación y las reseñas (`src/componen
 ## Configuración en Google Cloud
 
 1. Crea o elige un proyecto con **facturación activa**.
-2. Habilita **Places API (New)**. Para el mapa oficial, habilita también **Maps Embed API**.
+2. Habilita **Places API (New)**.
 3. Crea una **clave privada** para el servidor, restringida a *Places API (New)* y, si puedes, a la IP del servidor.
 4. Obtén el **Place ID** de INCE con la herramienta *Place ID Finder* de Google.
 5. Variables del servidor: `GOOGLE_PLACES_API_KEY` y `GOOGLE_PLACE_ID`.

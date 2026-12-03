@@ -22,7 +22,6 @@ function structuredData(env: Record<string, string>): Plugin {
             'Unidad de verificación de instalaciones eléctricas, de gas LP y eficiencia energética conforme a la Norma Oficial Mexicana.',
           ...(env.VITE_EMAIL ? { email: env.VITE_EMAIL } : {}),
           ...(digits ? { telephone: `+${digits}` } : {}),
-          ...(env.VITE_ADDRESS ? { address: env.VITE_ADDRESS } : {}),
         }
         return html.replace('</head>', `    <script type="application/ld+json">${JSON.stringify(data)}</script>\n  </head>`)
       },

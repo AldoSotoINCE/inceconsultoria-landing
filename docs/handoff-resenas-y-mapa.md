@@ -1,4 +1,4 @@
-# Traspaso: integrar reseñas de Google y mapa
+# Traspaso: integrar reseñas de Google
 
 Estado al cierre de esta rama. Lo que falta es **conectar datos reales**; el diseño y el código ya existen.
 
@@ -7,7 +7,6 @@ Estado al cierre de esta rama. Lo que falta es **conectar datos reales**; el dis
 - Perfil: https://www.google.com/maps/place/Ince+Consultor%C3%ADa+S.C./@32.5040633,-117.0212543,17z/data=!4m6!3m5!1s0x80d947ff3317ebf5:0xed51cacc40469919!8m2!3d32.5040633!4d-117.0186794!16s%2Fg%2F1tk63dlq
 - Al 2026-12-02 mostraba 5.0 estrellas y 3 reseñas.
 - Place ID **derivado** del identificador del enlace (`0x80d947ff3317ebf5:0xed51cacc40469919`): `ChIJ9esXM_9H2YARGZlGQMzKUe0`. **No está verificado**; confirmarlo con "Place ID Finder" de Google antes de usarlo en `VITE_GOOGLE_PLACE_ID`.
-- La dirección en Maps es "Calle Juan Escutia 67-B, Cañon de la Pedrera, 22045 Tijuana"; `site.address` en `src/config.ts` dice "Chulavista" sin número, y el aviso de privacidad dice "No. 67-B1, Col. Chula Vista". Unificar (el mapa se busca por `site.address`).
 
 ## Reseñas
 
@@ -18,10 +17,7 @@ Estado al cierre de esta rama. Lo que falta es **conectar datos reales**; el dis
 
 ## Mapa
 
-- `src/components/LocationMap.tsx`, centrado con `VITE_MAP_LAT` y `VITE_MAP_LNG` (32.5040633, -117.0186794, tomadas del enlace del perfil). Se carga solo, sin pedir permiso (decisión del cliente) y las políticas lo explican (Google recibe la IP y puede instalar cookies).
-- **Con clave** (`VITE_GOOGLE_MAPS_KEY`): Maps JavaScript API, mapa interactivo con los colores por defecto de Google y marcador propio (la mascota) que se mueve con el mapa. **Falta crear la clave**: Google Cloud → habilitar solo “Maps JavaScript API” → clave restringida por referer HTTP al dominio del sitio (y `localhost` para desarrollo) → cuota diaria y alerta de presupuesto (la carga del mapa se cobra). Sin clave (o si Google la rechaza) cae al respaldo.
-- **Sin clave (respaldo)**: embed público de Google sin arrastre, con botones propios de acercar/alejar y el pin propio encima (el embed no permite cambiar su marcador ni su tarjeta).
-- Verificar que las coordenadas apunten al negocio y que `site.address` coincida con la de Maps.
+- Se quitó el mapa y la dirección de la empresa del sitio a petición del cliente (2026-12-03). No volver a ponerlos.
 
 ## Otros pendientes conocidos
 
