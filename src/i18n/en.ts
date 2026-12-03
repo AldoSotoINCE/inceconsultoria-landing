@@ -206,7 +206,9 @@ export const en: Dict = {
     again: "Send another request",
     failTitle: "We couldn't send your request.",
     failText: "Check your connection and try again.",
-    failCta: "You can also message us on WhatsApp."
+    failCta: "You can also message us on WhatsApp.",
+    humanFailTitle: "We couldn't confirm that you're a person.",
+    humanFailText: "Wait a few seconds and try again; if it keeps failing, reload the page."
   },
   footer: {
     legal: "Legal",

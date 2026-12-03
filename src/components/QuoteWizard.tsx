@@ -1,9 +1,10 @@
 import { Fragment, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
-import { sendRequest } from '../api'
+import { HumanCheckError, sendRequest } from '../api'
 import { legalPaths, whatsappUrl } from '../config'
 import { useI18n } from '../i18n/context'
 import type { Dict } from '../i18n/es'
 import { prefersReducedMotion } from '../lib/motion'
+import { HumanCheck, type HumanCheckHandle } from './HumanCheck'
 import { EMAIL_RE, PLANS_RULES, REASONS, RECEIPT_RULES, SITES, STANDARDS } from '../lib/options'
 
 /**
@@ -32,7 +33,7 @@ interface Answers {
   website: string
 }
 type Errors = Partial<Record<keyof Answers, string>>
-type Status = 'idle' | 'sending' | 'done' | 'error'
+type Status = 'idle' | 'sending' | 'done' | 'error' | 'rejected'
 type ChoiceKey = 'normaAVerificar' | 'motivoSolicitud' | 'giroInstalacion'
 type FileKey = 'reciboCfe' | 'planos'
 type Copy = Dict['quote']
@@ -113,7 +114,7 @@ const maskPhone = (value: string) => {
   return `(${d.slice(0, 3)}) ${d.slice(3, 6)} ${d.slice(6)}`
 }
 
-function toFormData(a: Answers) {
+function toFormData(a: Answers, humanToken: string) {
   const body = new FormData()
   body.append('nombre', a.nombre.trim())
   body.append('celular', phoneDigits(a.celular))
@@ -128,6 +129,7 @@ function toFormData(a: Answers) {
   if (a.giroInstalacion === OTHER_SITE) body.append('otroGiro', a.otroGiro.trim())
   if (a.reciboCfe) body.append('reciboCfe', a.reciboCfe)
   if (a.planos) body.append('planos', a.planos)
+  if (humanToken) body.append('cf-turnstile-response', humanToken)
   return body
 }
 
@@ -205,6 +207,7 @@ export function QuoteWizard() {
   const [announce, setAnnounce] = useState('')
   const [attempt, setAttempt] = useState(0)
   const form = useRef<HTMLFormElement>(null)
+  const human = useRef<HumanCheckHandle>(null)
   const moved = useRef(false)
   const timer = useRef(0)
   const id = STEPS[step]
@@ -291,11 +294,14 @@ export function QuoteWizard() {
     }
     setStatus('sending')
     try {
-      await sendRequest(toFormData(answers))
+      const token = (await human.current?.token()) ?? ''
+      await sendRequest(toFormData(answers, token))
       moved.current = true
       setStatus('done')
-    } catch {
-      setStatus('error')
+    } catch (err) {
+      setStatus(err instanceof HumanCheckError ? 'rejected' : 'error')
+    } finally {
+      human.current?.reset() // el token sirve una sola vez
     }
   }
 
@@ -515,11 +521,13 @@ export function QuoteWizard() {
           </div>
           <Problem id="quote-consent-error">{errors.consent}</Problem>
 
-          {status === 'error' && (
+          <HumanCheck ref={human} />
+
+          {(status === 'error' || status === 'rejected') && (
             <div className="quote-alert" role="alert">
-              <p className="quote-alert__title">{q.failTitle}</p>
+              <p className="quote-alert__title">{status === 'rejected' ? q.humanFailTitle : q.failTitle}</p>
               <p>
-                {q.failText}{' '}
+                {status === 'rejected' ? q.humanFailText : q.failText}{' '}
                 {wa && (
                   <a href={wa} target="_blank" rel="noopener noreferrer">
                     {q.failCta}

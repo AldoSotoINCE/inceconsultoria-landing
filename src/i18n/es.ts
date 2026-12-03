@@ -204,7 +204,9 @@ export const es = {
     again: "Enviar otra solicitud",
     failTitle: "No pudimos enviar tu solicitud.",
     failText: "Revisa tu conexión e inténtalo de nuevo.",
-    failCta: "También puedes escribirnos por WhatsApp."
+    failCta: "También puedes escribirnos por WhatsApp.",
+    humanFailTitle: "No pudimos comprobar que eres una persona.",
+    humanFailText: "Espera unos segundos e inténtalo de nuevo; si sigue fallando, recarga la página."
   },
   footer: {
     legal: "Legal",

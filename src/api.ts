@@ -1,12 +1,18 @@
 import { google, site } from './config'
 
+/** El servidor no pudo comprobar que quien envía es una persona (Cloudflare Turnstile). */
+export class HumanCheckError extends Error {}
+
 export async function sendRequest(body: FormData): Promise<void> {
   const res = await fetch(site.apiUrl + site.endpoint, {
     method: 'POST',
     body,
     signal: AbortSignal.timeout(90_000),
   })
-  if (!res.ok) throw new Error(`HTTP ${res.status}`)
+  if (res.ok) return
+  const data: unknown = await res.json().catch(() => null)
+  if ((data as { code?: string } | null)?.code === 'verificacion_humana') throw new HumanCheckError()
+  throw new Error(`HTTP ${res.status}`)
 }
 
 export interface GoogleReview {
