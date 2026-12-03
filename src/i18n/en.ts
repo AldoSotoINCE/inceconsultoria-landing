@@ -206,7 +206,9 @@ export const en: Dict = {
     again: "Send another request",
     failTitle: "We couldn't send your request.",
     failText: "Check your connection and try again.",
-    failCta: "You can also message us on WhatsApp."
+    failCta: "You can also message us on WhatsApp.",
+    humanFailTitle: "We couldn't confirm that you're a person.",
+    humanFailText: "Wait a few seconds and try again; if it keeps failing, reload the page."
   },
   footer: {
     legal: "Legal",
@@ -220,7 +222,7 @@ export const en: Dict = {
   privacy: {
     "title": "Privacy notice",
     "close": "Close",
-    "updated": "Last updated: December 2, 2026",
+    "updated": "Last updated: December 3, 2026",
     "sections": [
       {
         "title": "Accredited verification unit",
@@ -283,7 +285,8 @@ export const en: Dict = {
       {
         "title": "Third-party services on this website",
         "body": [
-          "This website automatically loads, without asking for your prior permission, the Google Maps map in the Contact section. When it loads, your browser connects to Google's servers, which receive your IP address and technical browser data and may set their own cookies. That processing is carried out by Google under its own privacy notice and not by INCE. You can find the details in our Cookie policy."
+          "This website automatically loads, without asking for your prior permission, the Google Maps map in the Contact section. When it loads, your browser connects to Google's servers, which receive your IP address and technical browser data and may set their own cookies. That processing is carried out by Google under its own privacy notice and not by INCE. You can find the details in our Cookie policy.",
+          "To protect the quote form from automated submissions we use Cloudflare Turnstile. It only loads when you reach the last step of the form (the review of your request). When it loads, your browser connects to Cloudflare's servers, which receive your IP address and technical data from your browser to confirm that you are a person; Cloudflare does not receive what you type in the form. That processing is carried out by Cloudflare under its own privacy notice, not by INCE."
         ]
       },
       {
@@ -312,6 +315,7 @@ export const en: Dict = {
           "The site fonts (Inter and Manrope) are served from our own site, so loading them does not send your data to third parties.",
           "The map in the Contact section is from Google Maps and loads automatically, without asking for your permission, when that part of the page is about to appear on your screen. When it loads, your browser connects to Google's servers, which receive your IP address and technical browser data and may set their own cookies. Those cookies and that processing belong to Google and are governed by its own policy; INCE does not control them. If you do not want this to happen, you can block third-party cookies in your browser or avoid scrolling to the Contact section.",
           "The reviews and rating we display are public and come from Google. We fetch them from our server, so viewing that section does not send your data to Google; the profile photos of the reviewers are loaded from Google servers.",
+          "The check that you are a person on the quote form is provided by Cloudflare Turnstile and only loads when you reach the last step of the form. When it loads, your browser connects to Cloudflare's servers, which receive your IP address and technical data from your browser; Turnstile does not set analytics or advertising cookies, and that processing is governed by Cloudflare's policy.",
           "Links to WhatsApp, Google Maps and our social networks take you to third-party services governed by their own privacy and cookie policies."
         ]
       },

@@ -204,7 +204,9 @@ export const es = {
     again: "Enviar otra solicitud",
     failTitle: "No pudimos enviar tu solicitud.",
     failText: "Revisa tu conexión e inténtalo de nuevo.",
-    failCta: "También puedes escribirnos por WhatsApp."
+    failCta: "También puedes escribirnos por WhatsApp.",
+    humanFailTitle: "No pudimos comprobar que eres una persona.",
+    humanFailText: "Espera unos segundos e inténtalo de nuevo; si sigue fallando, recarga la página."
   },
   footer: {
     legal: "Legal",
@@ -218,7 +220,7 @@ export const es = {
   privacy: {
     "title": "Aviso de privacidad",
     "close": "Cerrar",
-    "updated": "Última actualización: 02/12/2026",
+    "updated": "Última actualización: 03/12/2026",
     "sections": [
       {
         "title": "Unidad de verificación acreditada",
@@ -281,7 +283,8 @@ export const es = {
       {
         "title": "Servicios de terceros en este sitio web",
         "body": [
-          "Este sitio web carga de forma automática, sin pedir tu permiso previo, el mapa de Google Maps de la sección Contacto. Al cargarlo, tu navegador se conecta a los servidores de Google, que reciben tu dirección IP y datos técnicos de tu navegador y pueden instalar sus propias cookies. Ese tratamiento lo realiza Google conforme a su propio aviso de privacidad y no INCE. Puedes consultar el detalle en nuestra Política de cookies."
+          "Este sitio web carga de forma automática, sin pedir tu permiso previo, el mapa de Google Maps de la sección Contacto. Al cargarlo, tu navegador se conecta a los servidores de Google, que reciben tu dirección IP y datos técnicos de tu navegador y pueden instalar sus propias cookies. Ese tratamiento lo realiza Google conforme a su propio aviso de privacidad y no INCE. Puedes consultar el detalle en nuestra Política de cookies.",
+          "Para proteger el formulario de cotización contra envíos automatizados usamos Cloudflare Turnstile. Solo se carga cuando llegas al último paso del formulario (la revisión de tu solicitud). Al cargarlo, tu navegador se conecta a los servidores de Cloudflare, que reciben tu dirección IP y datos técnicos de tu navegador para comprobar que eres una persona; Cloudflare no recibe lo que escribes en el formulario. Ese tratamiento lo realiza Cloudflare conforme a su propio aviso de privacidad y no INCE."
         ]
       },
       {
@@ -310,6 +313,7 @@ export const es = {
           "Las tipografías (Inter y Manrope) se sirven desde nuestro propio sitio, por lo que cargarlas no envía tus datos a terceros.",
           "El mapa de la sección Contacto es de Google Maps y se carga automáticamente, sin pedirte permiso, cuando esa parte de la página está por mostrarse en tu pantalla. Al cargarlo, tu navegador se conecta a los servidores de Google, que reciben tu dirección IP y datos técnicos de tu navegador y pueden instalar sus propias cookies. Esas cookies y ese tratamiento son de Google y se rigen por su propia política; INCE no los controla. Si no quieres que esto ocurra, puedes bloquear las cookies de terceros en tu navegador o evitar desplazarte hasta la sección Contacto.",
           "Las reseñas y la calificación que mostramos son públicas y provienen de Google. Las obtenemos desde nuestro servidor, por lo que ver esa sección no envía tus datos a Google; las fotos de perfil de quienes escribieron las reseñas se cargan desde servidores de Google.",
+          "La verificación de que eres una persona en el formulario de cotización es de Cloudflare Turnstile y solo se carga al llegar al último paso del formulario. Al cargarla, tu navegador se conecta a los servidores de Cloudflare, que reciben tu dirección IP y datos técnicos de tu navegador; Turnstile no instala cookies de análisis ni de publicidad y ese tratamiento se rige por la política de Cloudflare.",
           "Los enlaces a WhatsApp, Google Maps y nuestras redes sociales te llevan a servicios de terceros que se rigen por sus propias políticas de privacidad y de cookies."
         ]
       },
