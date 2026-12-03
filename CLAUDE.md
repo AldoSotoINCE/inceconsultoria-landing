@@ -57,7 +57,7 @@ Estructura inspirada en Wise (lienzo claro, titulares grandes, botones en píldo
 
 ## Animación
 
-- Hero: el kicker (logo de ema + "Unidad de verificación acreditada por EMA") queda **fijo**; solo el `h1` se escribe con cursor (`src/components/Typewriter.tsx`, `src/lib/motion.ts`); luego aparece el resto. `Typewriter` primero mide cómo se parte el texto completo en renglones y luego escribe cada renglón en su lugar (`.tw-line`, sin corte posible), así nada se reacomoda mientras se escribe; vuelve a medir si cambia el ancho o carga la tipografía.
+- Hero: el kicker ("Unidad de verificación acreditada por EMA", solo texto: **prohibido usar el logo de la ema**) queda **fijo**; solo el `h1` se escribe con cursor (`src/components/Typewriter.tsx`, `src/lib/motion.ts`); luego aparece el resto. `Typewriter` primero mide cómo se parte el texto completo en renglones y luego escribe cada renglón en su lugar (`.tw-line`, sin corte posible), así nada se reacomoda mientras se escribe; vuelve a medir si cambia el ancho o carga la tipografía.
 - Scroll: `useScrollReveal` (en `src/lib/motion.ts`) revela bloques al entrar en pantalla; para animar algo nuevo, agregar su selector a `REVEAL`.
 - Respetar siempre `prefers-reduced-motion`: el texto aparece completo y no hay animaciones.
 - Lectores de pantalla reciben el texto completo desde el inicio (el texto animado va con `aria-hidden`).

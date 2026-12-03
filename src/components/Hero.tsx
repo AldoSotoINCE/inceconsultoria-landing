@@ -4,7 +4,6 @@ import { useI18n } from '../i18n/context'
 import { prefersReducedMotion } from '../lib/motion'
 import { Typewriter } from './Typewriter'
 import photo from '../assets/images/hero.webp'
-import ema from '../assets/images/ema.webp'
 
 const delay = (d: string) => ({ '--d': d }) as CSSProperties
 
@@ -19,10 +18,7 @@ export function Hero() {
     <>
       <section id="top" className={`hero${stage >= 1 ? ' hero--s1' : ''}${stage >= 2 ? ' hero--s2' : ''}`}>
         <div className="container">
-          <p className="hero-kicker">
-            <img className="hero-kicker__logo" src={ema} alt="" width={644} height={500} />
-            <span>{hero.kicker}</span>
-          </p>
+          <p className="hero-kicker">{hero.kicker}</p>
           <h1>
             <Typewriter text={hero.title} delay={450} speed={36} endCaret onDone={() => advance(2)} />
           </h1>
