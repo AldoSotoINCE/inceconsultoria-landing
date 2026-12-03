@@ -6,7 +6,7 @@ Estado al cierre de esta rama. Lo que falta es **conectar datos reales**; el dis
 
 - Perfil: https://www.google.com/maps/place/Ince+Consultor%C3%ADa+S.C./@32.5040633,-117.0212543,17z/data=!4m6!3m5!1s0x80d947ff3317ebf5:0xed51cacc40469919!8m2!3d32.5040633!4d-117.0186794!16s%2Fg%2F1tk63dlq
 - Al 2026-12-02 mostraba 5.0 estrellas y 3 reseñas.
-- Place ID **derivado** del identificador del enlace (`0x80d947ff3317ebf5:0xed51cacc40469919`): `ChIJ9esXM_9H2YARGZlGQMzKUe0`. **No está verificado**; confirmarlo con "Place ID Finder" de Google antes de usarlo en `VITE_GOOGLE_PLACE_ID`.
+- Place ID **derivado** del identificador del enlace (`0x80d947ff3317ebf5:0xed51cacc40469919`): `ChIJ9esXM_9H2YARGZlGQMzKUe0`. **No está verificado**; confirmarlo con "Place ID Finder" de Google antes de usarlo en el backend (`GOOGLE_PLACE_ID`). La landing ya no muestra «Escribir una reseña» ni usa `VITE_GOOGLE_PLACE_ID`.
 
 ## Reseñas
 

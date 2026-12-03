@@ -44,7 +44,7 @@ La landing ya tiene implementados la calificación y las reseñas (`src/componen
 3. Crea una **clave privada** para el servidor, restringida a *Places API (New)* y, si puedes, a la IP del servidor.
 4. Obtén el **Place ID** de INCE con la herramienta *Place ID Finder* de Google.
 5. Variables del servidor: `GOOGLE_PLACES_API_KEY` y `GOOGLE_PLACE_ID`.
-6. En la landing (`.env`): `VITE_REVIEWS_URL=https://api.tu-dominio.com/api/google/reviews/`. Opcional: `VITE_GOOGLE_PLACE_ID` y `VITE_GOOGLE_MAPS_EMBED_KEY`, esta última pública y restringida por referer.
+6. En la landing (`.env`): `VITE_REVIEWS_URL=https://api.tu-dominio.com/api/google/reviews/`.
 
 ## Ejemplo para Django
 

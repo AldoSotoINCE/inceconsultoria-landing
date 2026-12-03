@@ -30,17 +30,12 @@ export const site = {
 }
 
 /**
- * Google: reseñas y enlaces. Todo es opcional; sin estas variables el sitio funciona igual.
- * - placeId: solo para el enlace "Escribir una reseña".
- * - reviewsUrl: endpoint del backend que devuelve calificación y reseñas (ver docs/endpoint-resenas-google.md).
- *   Sin él, no se muestran reseñas.
+ * Google: endpoint del backend que devuelve calificación y reseñas (ver docs/endpoint-resenas-google.md).
+ * Es opcional: sin él no se muestran reseñas.
  */
 export const google = {
-  placeId: import.meta.env.VITE_GOOGLE_PLACE_ID ?? '',
   reviewsUrl: import.meta.env.VITE_REVIEWS_URL ?? '',
 }
-
-export const writeReviewUrl = google.placeId ? `https://search.google.com/local/writereview?placeid=${google.placeId}` : ''
 
 /** Páginas legales (cada una es su propio HTML en el build). */
 export const legalPaths = {

@@ -32,6 +32,7 @@ export interface GoogleReviews {
   count: number
   /** Lo manda el backend, pero el sitio no enlaza al perfil de Google Maps (muestra la dirección). */
   mapsUri: string
+  /** Lo manda el backend, pero el sitio no muestra «Escribir una reseña» (abre la ficha con la dirección). */
   writeReviewUri?: string
   reviews: GoogleReview[]
 }
