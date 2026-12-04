@@ -13,6 +13,8 @@ import { EMAIL_RE, PLANS_RULES, REASONS, RECEIPT_RULES, SITES, STANDARDS } from 
  */
 
 const STEPS = ['name', 'contact', 'standard', 'reason', 'site', 'description', 'review'] as const
+/** Pasos de opciones (y la revisión): el foco va a la pregunta, no a la primera opción, para no dibujarle un recuadro. */
+const FOCO_EN_PREGUNTA: ReadonlySet<string> = new Set(['standard', 'reason', 'site', 'review'])
 type Step = (typeof STEPS)[number]
 const LAST = STEPS.length - 1
 
@@ -170,7 +172,7 @@ function Choices({ options, selected, error, onPick, other }: {
 }) {
   return (
     <div className={options.some((o) => o.note) ? 'quote-options' : 'quote-options quote-options--grid'} role="group" aria-labelledby="quote-q" aria-describedby={error ? 'quote-choice-error' : undefined}>
-      {options.map((o, i) => {
+      {options.map((o) => {
         const on = o.value === selected
         return (
           <Fragment key={o.value}>
@@ -178,7 +180,6 @@ function Choices({ options, selected, error, onPick, other }: {
               type="button"
               className={o.note ? 'quote-option quote-option--noted' : 'quote-option'}
               aria-pressed={on}
-              data-focus={(selected ? on : i === 0) || undefined}
               onClick={() => onPick(o.value)}
             >
               <span className="quote-option__label">{o.label}</span>
@@ -604,7 +605,7 @@ export function QuoteWizard() {
 
           <div className="quote-body">
             <div key={id} className={`quote-step quote-step--${id}`}>
-              <h3 id="quote-q" className="quote-q" tabIndex={id === 'review' ? -1 : undefined} data-focus={id === 'review' || undefined}>
+              <h3 id="quote-q" className="quote-q" tabIndex={FOCO_EN_PREGUNTA.has(id) ? -1 : undefined} data-focus={FOCO_EN_PREGUNTA.has(id) || undefined}>
                 {q.questions[id]}
               </h3>
               <p className="quote-hint">{q.hints[id]}</p>
