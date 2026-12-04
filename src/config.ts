@@ -13,7 +13,8 @@ const phoneNumber: string = env.VITE_PHONE_NUMBER ?? ''
 const whatsappNumber: string = env.VITE_WHATSAPP_NUMBER ?? ''
 
 export const site = {
-  apiUrl: env.VITE_API_URL ?? (env.DEV ? 'http://127.0.0.1:8000' : ''),
+  // Sin diagonal final: el endpoint ya empieza con '/', y 'https://api…//api/…' da 404.
+  apiUrl: (env.VITE_API_URL ?? (env.DEV ? 'http://127.0.0.1:8000' : '')).replace(/\/+$/, ''),
   endpoint: env.VITE_API_ENDPOINT ?? '',
   whatsapp: digits(whatsappNumber),
   whatsappLabel: digits(whatsappNumber) ? national(whatsappNumber) : '',
