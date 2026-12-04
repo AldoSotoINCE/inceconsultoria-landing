@@ -529,8 +529,58 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: var(--head-weight); 
 .quote-alert__title { font-weight: 700; color: var(--sheet-error); }
 .quote-alert a { font-weight: 600; color: var(--link); text-underline-offset: 3px; }
 
-.quote-done { animation: quote-in 0.22s ease both; }
+/* Solicitud enviada: texto a la izquierda y la mascota subiendo desde el borde inferior de la hoja */
+.quote--done { overflow: hidden; }
+.quote-done { display: grid; gap: 1.5rem; animation: quote-in 0.22s ease both; }
+.quote-done__text { max-width: 34rem; }
+.quote-done__phone { margin-top: 0.75rem; font-size: 1rem; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
 .quote-done .pill { margin-top: 1.75rem; }
+.quote-mascota {
+  position: relative;
+  justify-self: center;
+  width: 11rem;
+  /* Se pega al borde inferior de la hoja: sale "de abajo" del recuadro */
+  margin-bottom: calc(-1 * clamp(1.75rem, 4.5vw, 3.5rem));
+  animation: mascota-sube 0.7s cubic-bezier(0.34, 1.45, 0.5, 1) 0.15s both;
+}
+.quote-mascota__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform-origin: 50% 100%;
+  animation: mascota-saluda 0.9s ease-in-out 0.95s both;
+}
+.quote-mascota:hover .quote-mascota__img { animation: mascota-saluda 0.9s ease-in-out both; }
+.quote-mascota:hover { cursor: default; }
+.quote-mascota__globo {
+  position: absolute;
+  top: 0.5rem;
+  right: 72%;
+  padding: 0.55rem 0.9rem;
+  border-radius: 1rem 1rem 0.25rem 1rem;
+  background: var(--sheet-accent);
+  color: var(--sheet);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transform-origin: 100% 100%;
+  animation: mascota-globo 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) 1.15s both;
+}
+@keyframes mascota-sube { from { transform: translateY(105%); } }
+@keyframes mascota-saluda {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(-7deg); }
+  40% { transform: rotate(5deg); }
+  60% { transform: rotate(-5deg); }
+  80% { transform: rotate(3deg); }
+}
+@keyframes mascota-globo { from { opacity: 0; transform: scale(0.4); } }
+@media (min-width: 48rem) {
+  .quote-done { grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: 2rem; }
+  .quote-done__text { align-self: start; }
+  .quote-mascota { width: 13.5rem; }
+}
 
 /* Canales: WhatsApp, correo y teléfono en una franja separada por líneas verticales */
 .reach { margin-top: clamp(3rem, 6vw, 4.5rem); border-top: 1px solid var(--line); }

@@ -5,6 +5,7 @@ import { useI18n } from '../i18n/context'
 import type { Dict } from '../i18n/es'
 import { prefersReducedMotion } from '../lib/motion'
 import { HumanCheck, type HumanCheckHandle } from './HumanCheck'
+import mascota from '../assets/images/mascota-cuerpo.webp'
 import { EMAIL_RE, PLANS_RULES, REASONS, RECEIPT_RULES, SITES, STANDARDS } from '../lib/options'
 
 /**
@@ -560,7 +561,7 @@ export function QuoteWizard() {
   )
 
   return (
-    <form ref={form} className="quote" noValidate aria-labelledby="quote-title" onSubmit={onSubmit}>
+    <form ref={form} className={status === 'done' ? 'quote quote--done' : 'quote'} noValidate aria-labelledby="quote-title" onSubmit={onSubmit}>
       <div className="quote-trap" aria-hidden="true">
         <input type="text" name="website" tabIndex={-1} autoComplete="off" value={answers.website} onChange={(e) => set('website', e.target.value)} />
       </div>
@@ -581,13 +582,21 @@ export function QuoteWizard() {
 
       {status === 'done' ? (
         <div className="quote-body quote-done" role="status">
-          <h3 className="quote-q" tabIndex={-1} data-focus>
-            {q.doneTitle}
-          </h3>
-          <p className="quote-hint">{q.doneText}</p>
-          <button type="button" className="pill pill--lg pill--line" onClick={again}>
-            {q.again}
-          </button>
+          <div className="quote-done__text">
+            <h3 className="quote-q" tabIndex={-1} data-focus>
+              {q.doneTitle(answers.nombre.trim().split(/\s+/)[0] ?? '')}
+            </h3>
+            <p className="quote-hint">{q.doneText}</p>
+            {answers.celular && <p className="quote-done__phone">{q.doneCall(answers.celular)}</p>}
+            <button type="button" className="pill pill--lg pill--line" onClick={again}>
+              {q.again}
+            </button>
+          </div>
+          {/* La mascota sube desde el borde de la hoja, saluda y dice "¡Ya quedó!"; al pasar el puntero vuelve a saludar. */}
+          <div className="quote-mascota" aria-hidden="true">
+            <p className="quote-mascota__globo">{q.doneMascot}</p>
+            <img className="quote-mascota__img" src={mascota} alt="" width={466} height={640} />
+          </div>
         </div>
       ) : (
         <>
