@@ -11,6 +11,7 @@ Gestor de paquetes: **pnpm** (`pnpm run dev`, `pnpm run build`, `pnpm run lint`)
 
 ## Reglas de diseño (obligatorias)
 
+- Respetar SIEMPRE la paleta de colores de INCE, sin excepción. Si se comparte una guía o referencia de diseño de otra marca, se toman su estructura, ritmo, tipografía o composición, pero nunca sus colores: cada uno se traduce al equivalente de INCE (tabla de «Sistema visual»).
 - **Nada de colores degradados.** Ni `linear-gradient`, ni `radial-gradient`, ni velos con degradado sobre fotos. Superficies de color sólido.
 - **Nada de chips.** No usar etiquetas/badges/tags en forma de píldora pequeña para kickers, categorías o normas. Esos textos van como texto plano con peso o color.
 - **Nada de cosas "vibe code".** Evitar el exceso de cards (no envolver todo en tarjetas) y no presentar texto como listas con viñetas (`<ul>` de bullets) cuando debería ser prosa o una tabla/definición bien maquetada.
