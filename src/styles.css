@@ -739,6 +739,95 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: var(--head-weight); 
 @media (max-width: 40rem) { .wa-bubble { right: 1rem; bottom: 1rem; } }
 @media (max-width: 86rem) { .legal { padding-bottom: 6rem; } } /* Lugar para la burbuja debajo de los enlaces legales. */
 
+/* ---------- Contacto en celular: diseño propio, no el de computadora apilado ---------- */
+.quick { display: none; }
+@media (max-width: 40rem) {
+  .contact { padding-block: 2.5rem 2rem; }
+  .contact > .container { padding-inline: 0.75rem; }
+  /* Título corto y directo a la hoja */
+  .contact-intro { margin-bottom: 1.5rem; padding-inline: 0.5rem; }
+  .contact-intro .kicker { display: none; }
+  .contact-intro .display { font-size: 1.75rem; }
+  .contact-intro .lead { margin-top: 0.5rem; font-size: 1rem; line-height: 1.5; }
+
+  .quote { padding: 1.5rem 1.25rem; border-radius: 1.5rem; scroll-margin-top: 0.5rem; }
+  .quote-head__title { display: none; } /* La sección ya lo dice; sigue nombrando al formulario. */
+  .quote-body { margin-top: 1.75rem; }
+  .quote--done .quote-body { margin-top: 0; }
+  .quote-q { font-size: 1.5rem; }
+  .quote-step--reason .quote-hint, .quote-step--site .quote-hint { display: none; }
+  .quote-answer { margin-top: 1.5rem; }
+
+  /* Campos en caja, con altura para el dedo */
+  .quote-fields { gap: 1.25rem; }
+  .quote-label { margin-bottom: 0.5rem; font-size: 0.9375rem; }
+  .quote-input { height: 3.5rem; padding: 0 1rem; border: 1px solid var(--sheet-field); border-radius: 0.75rem; font-size: 1.0625rem; }
+  .quote-input:hover { border-color: var(--ink); }
+  .quote-input:focus { border-color: var(--sheet-accent); box-shadow: 0 0 0 1px var(--sheet-accent); }
+  .quote-input[aria-invalid="true"] { border-color: var(--sheet-error); box-shadow: 0 0 0 1px var(--sheet-error); }
+  .quote-input--area { height: 10rem; min-height: 0; padding-block: 0.85rem; resize: none; }
+  .quote-input--area::placeholder { color: transparent; } /* El ejemplo no cabe; la ayuda de arriba ya dice qué poner. */
+
+  /* Opciones: solo lo que hace falta para elegir. Al tocar una se avanza; «Continuar» sale solo si hay algo ya elegido o que escribir. */
+  .quote-option { min-height: 3.5rem; padding-block: 0.7rem; }
+  .quote-option__label { font-size: 1.0625rem; }
+  .quote-option:not(.quote-option--noted) .quote-option__mark { grid-row: 1; }
+  .quote-option__more { display: none; }
+  .quote-options > .quote-option:last-child { border-bottom: 0; }
+  .quote-other { padding-top: 0.5rem; border-bottom: 0; }
+  .quote-step--reason:not(:has(.quote-other)) .pill, .quote-step--site:not(:has(.quote-other)) .pill { display: none; }
+
+  /* Atrás y continuar, en un renglón al alcance del pulgar */
+  .quote-actions { flex-flow: row-reverse nowrap; gap: 0.5rem; margin-top: 1.5rem; }
+  .quote-actions .pill { flex: 1; min-width: 0; min-height: 3.5rem; }
+  .quote-back { min-height: 3.5rem; padding-inline: 0.5rem 1rem; }
+  .quote-step:is(.quote-step--reason, .quote-step--site):not(:has(.quote-other)) .quote-actions { justify-content: flex-end; margin-top: 0.5rem; }
+  .quote-actions--edit { flex-direction: column; align-items: stretch; }
+  .quote-actions--edit .pill { flex: none; }
+
+  /* Revisión: se toca todo el renglón para corregir */
+  .quote-review { gap: 2rem; }
+  .quote-sum > div { position: relative; }
+  .quote-edit::after { content: ""; position: absolute; inset: 0; }
+  .quote-edit:focus-visible { outline: none; }
+  .quote-edit:focus-visible::after { outline: 2px solid var(--sheet-accent); outline-offset: -2px; border-radius: 0.5rem; }
+  .quote-file__pick, .quote-file__remove { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .quote-file:not(:has(.quote-file__remove)) .quote-file__pick::after { content: ""; position: absolute; inset: 0; }
+  .quote-file__input { pointer-events: none; }
+  .quote-consent { align-items: center; margin-top: 1rem; }
+  .quote-consent input { width: 1.75rem; height: 1.75rem; margin: 0; background-size: 1.1rem; }
+  .quote-consent label { padding-block: 0.75rem; }
+
+  .quote-done .pill { width: 100%; min-height: 3.5rem; }
+  .quote-mascota { margin-bottom: -1.5rem; }
+
+  /* Contacto directo: tres acciones grandes en lugar de la franja de canales */
+  .reach { display: none; }
+  .quick { display: block; margin-top: 2rem; text-align: center; }
+  .quick p { font-size: 0.9375rem; color: var(--on-deep-muted); }
+  .quick div { display: flex; margin-top: 0.75rem; }
+  .quick a { flex: 1; display: grid; justify-items: center; gap: 0.5rem; padding-block: 0.75rem; font-weight: 600; color: var(--on-deep); text-decoration: none; transition: opacity 0.2s; }
+  .quick a + a { border-left: 1px solid rgb(255 255 255 / 0.22); }
+  .quick a:is(:hover, :active) { opacity: 0.7; }
+  .locale { padding-top: 1.25rem; text-align: center; }
+  .locale__label, .locale__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .locale__social { justify-content: center; gap: 0.25rem; margin-top: 0; }
+  .locale__social a { position: relative; justify-content: center; width: 3rem; height: 3rem; }
+  .locale__social a:hover { opacity: 0.7; }
+
+  .quote-finish__title { margin-block: 0; }
+
+  .wa-bubble { transition: opacity 0.3s, visibility 0.3s; }
+  .is-quoting .wa-bubble { visibility: hidden; opacity: 0; }
+}
+
+/* Al tocar, el "hover" se queda pegado bajo el dedo y la opción del paso siguiente parecería ya elegida. */
+@media (hover: none) {
+  .quote-option:hover .quote-option__label { transform: none; }
+  .quote-option:not([aria-pressed="true"]):hover .quote-option__label { color: var(--ink); }
+  .quote-option:hover .quote-option__mark { transform: none; }
+}
+
 /* Estrellas: azul profundo de INCE sobre gris; nunca amarillo */
 .stars { position: relative; display: inline-flex; vertical-align: middle; }
 .stars svg { flex: none; width: var(--star, 1.1rem); height: var(--star, 1.1rem); }

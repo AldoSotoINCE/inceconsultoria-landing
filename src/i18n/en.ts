@@ -115,6 +115,8 @@ export const en: Dict = {
     phone: "Phone",
     follow: "Social media",
     channels: "Contact channels",
+    direct: "Or contact us directly",
+    call: "Call",
     whatsappAsk: "Ask us on WhatsApp",
     whatsappText: "Hello, I need more information about a verification."
   },

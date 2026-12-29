@@ -160,6 +160,8 @@ interface Option {
   value: string
   label: string
   note?: string
+  /** Resto de la nota; en celular se omite para que las opciones quepan juntas. */
+  more?: string
 }
 
 /** Opciones de respuesta única: filas de texto que avanzan al elegirlas. */
@@ -184,7 +186,12 @@ function Choices({ options, selected, error, onPick, other }: {
               onClick={() => onPick(o.value)}
             >
               <span className="quote-option__label">{o.label}</span>
-              {o.note && <span className="quote-option__note">{o.note}</span>}
+              {o.note && (
+                <span className="quote-option__note">
+                  {o.note}
+                  {o.more && <span className="quote-option__more"> · {o.more}</span>}
+                </span>
+              )}
               <span className="quote-option__mark" aria-hidden="true">
                 {on ? <Check /> : <Arrow />}
               </span>
@@ -221,7 +228,12 @@ export function QuoteWizard() {
   useEffect(() => {
     if (!moved.current) return
     moved.current = false
-    form.current?.querySelector<HTMLElement>('[data-focus]')?.focus()
+    const sheet = form.current
+    const small = matchMedia('(max-width: 40rem)').matches
+    sheet?.querySelector<HTMLElement>('[data-focus]')?.focus({ preventScroll: small })
+    // En celular cada paso empieza con la hoja arriba, aunque el anterior fuera más largo.
+    const top = sheet?.getBoundingClientRect().top ?? 0
+    if (small && (top < 64 || top > 120)) sheet?.scrollIntoView({ block: 'start', behavior: 'instant' })
   }, [step, status])
 
   // Tras un intento fallido, el foco va al primer campo con error (o al primer control del paso).
@@ -344,7 +356,7 @@ export function QuoteWizard() {
   const siteOptions = SITES.map(([key, value]) => ({ value, label: q.sites[key] }))
   const standardOptions = STANDARDS.map(([key, value]) => {
     const norm = t.about.norms.find((n) => n.code === value)
-    return { value, label: q.standards[key], note: norm ? `${value} · ${norm.name}` : value }
+    return { value, label: q.standards[key], note: value, more: norm?.name }
   })
 
   const labelOf = (options: Option[], value: string, other: string, otherText: string) => {
@@ -547,7 +559,7 @@ export function QuoteWizard() {
   }
 
   const actions = () => (
-    <div className="quote-actions">
+    <div className={editing ? 'quote-actions quote-actions--edit' : 'quote-actions'}>
       <button type="submit" className="pill pill--lg pill--fill" disabled={status === 'sending'}>
         {step === LAST ? (status === 'sending' ? q.sending : q.submit) : editing ? q.save : q.next}
       </button>
