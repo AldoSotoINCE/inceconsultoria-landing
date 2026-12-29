@@ -43,7 +43,8 @@ export function HumanCheck({ ref }: { ref: Ref<HumanCheckHandle> }) {
           sitekey: turnstileSiteKey,
           action: 'cotizacion',
           appearance: 'always',
-          size: 'flexible',
+          // La ancha mide 300 px como mínimo: en celulares angostos se saldría de la hoja y va la compacta.
+          size: box.current.clientWidth < 300 ? 'compact' : 'flexible',
           theme,
           language: lang,
           callback: settle,
