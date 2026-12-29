@@ -4,6 +4,7 @@ import logo from '../assets/images/logo.webp'
 import { CookieNotice } from './CookieNotice'
 import { Footer } from './Footer'
 import { LanguageSwitch, ThemeButton } from './Header'
+import { WhatsAppBubble } from './WhatsAppBubble'
 
 export type LegalDoc = 'privacy' | 'cookies'
 
@@ -60,6 +61,7 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
 
       <Footer />
       <CookieNotice />
+      <WhatsAppBubble />
     </>
   )
 }

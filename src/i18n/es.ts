@@ -113,6 +113,7 @@ export const es = {
     phone: "Teléfono",
     follow: "Redes sociales",
     channels: "Canales de contacto",
+    whatsappAsk: "Pregunta por WhatsApp",
     whatsappText: "Hola, necesito más información sobre una verificación."
   },
   reviews: {

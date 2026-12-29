@@ -47,6 +47,10 @@ Estructura inspirada en Wise (lienzo claro, titulares grandes, botones en píldo
 
 - En español se dice «página web», nunca «sitio» ni «sitio web»: es un cliente mexicano. «Sitio» solo se usa para el lugar de la inspección («verificamos en sitio»).
 
+## Burbuja de WhatsApp
+
+- `WhatsAppBubble.tsx`, fija abajo a la derecha en todas las páginas, igual que en INCE Ingeniería: solo el logotipo oficial en su verde (`#25d366`, única excepción a la paleta de INCE, pedida por el cliente) y al señalarla se desenrolla «Pregunta por WhatsApp». Sin `VITE_WHATSAPP_NUMBER` no aparece.
+
 ## Datos de contacto y variables de entorno
 
 - Teléfono, WhatsApp, correo y redes salen de `VITE_*` (ver `.env.example`; copiar a `.env`, que git ignora). **No poner datos de contacto fijos en el código.** Si una variable falta, ese dato simplemente no se muestra (encabezado, pie, contacto, enlaces de WhatsApp); el build no falla.

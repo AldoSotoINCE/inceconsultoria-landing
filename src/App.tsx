@@ -8,6 +8,7 @@ import { Hero } from './components/Hero'
 import { Process } from './components/Process'
 import { Reviews } from './components/Reviews'
 import { Services } from './components/Services'
+import { WhatsAppBubble } from './components/WhatsAppBubble'
 import { Why } from './components/Why'
 import { useI18n } from './i18n/context'
 import { useScrollReveal } from './lib/motion'
@@ -34,6 +35,7 @@ export default function App() {
       </main>
       <Footer />
       <CookieNotice />
+      <WhatsAppBubble />
     </>
   )
 }
