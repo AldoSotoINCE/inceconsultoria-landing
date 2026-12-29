@@ -68,7 +68,8 @@ const REVEAL = [
   '.split > .photo',
   '.split > div > .photo',
   '.split > figure',
-  '.timeline__step',
+  // El número no se anima: al desvanecerse junto con el paso, la línea se veía encima de él.
+  '.timeline__step > :not(.timeline__num)',
   '.reason',
   '.faq-item',
   '.review',
