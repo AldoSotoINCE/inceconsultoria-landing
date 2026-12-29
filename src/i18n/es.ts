@@ -287,14 +287,14 @@ export const es = {
       {
         title: "Qué usamos",
         body: [
-          "Este sitio no instala cookies con fines de análisis, publicidad o seguimiento.",
+          "Esta página web no instala cookies con fines de análisis, publicidad o seguimiento.",
           "Solo usamos el almacenamiento local de tu navegador para recordar el idioma y el tema (claro u oscuro) que elegiste, y si ya cerraste este aviso. Esa información se queda en tu dispositivo y no se envía a INCE."
         ]
       },
       {
         title: "Recursos y enlaces de terceros",
         body: [
-          "Las tipografías (Inter y Manrope) se sirven desde nuestro propio sitio, por lo que cargarlas no envía tus datos a terceros.",
+          "Las tipografías (Inter y Manrope) se sirven desde nuestra propia página web, por lo que cargarlas no envía tus datos a terceros.",
           "Las reseñas y la calificación que mostramos son públicas y provienen de Google. Las obtenemos desde nuestro servidor, por lo que ver esa sección no envía tus datos a Google; las fotos de perfil de quienes escribieron las reseñas se cargan desde servidores de Google.",
           "Los enlaces a WhatsApp, a los perfiles de Google de quienes escribieron las reseñas y a nuestras redes sociales te llevan a servicios de terceros que se rigen por sus propias políticas de privacidad y de cookies."
         ]
@@ -302,11 +302,11 @@ export const es = {
       {
         title: "Cómo borrarlo",
         body: [
-          "Puedes borrar el almacenamiento local y las cookies desde la configuración de tu navegador en cualquier momento. El sitio seguirá funcionando; solo volverá al idioma y tema predeterminados."
+          "Puedes borrar el almacenamiento local y las cookies desde la configuración de tu navegador en cualquier momento. La página web seguirá funcionando; solo volverá al idioma y tema predeterminados."
         ]
       }
     ],
-    banner: "Este sitio no usa cookies de análisis ni publicidad. Solo guardamos en tu navegador el idioma y el tema que elegiste.",
+    banner: "Esta página web no usa cookies de análisis ni publicidad. Solo guardamos en tu navegador el idioma y el tema que elegiste.",
     accept: "Entendido",
     more: "Política de cookies"
   }

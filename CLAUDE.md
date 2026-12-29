@@ -43,6 +43,10 @@ Estructura inspirada en Wise (lienzo claro, titulares grandes, botones en píldo
 - Un CTA lleno por bloque; la acción secundaria es un enlace subrayado.
 - Tokens en `:root` y `[data-theme="dark"]` de `src/styles.css`; usar siempre las variables.
 
+## Textos
+
+- En español se dice «página web», nunca «sitio» ni «sitio web»: es un cliente mexicano. «Sitio» solo se usa para el lugar de la inspección («verificamos en sitio»).
+
 ## Datos de contacto y variables de entorno
 
 - Teléfono, WhatsApp, correo y redes salen de `VITE_*` (ver `.env.example`; copiar a `.env`, que git ignora). **No poner datos de contacto fijos en el código.** Si una variable falta, ese dato simplemente no se muestra (encabezado, pie, contacto, enlaces de WhatsApp); el build no falla.
