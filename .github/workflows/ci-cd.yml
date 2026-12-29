@@ -1,12 +1,13 @@
 # Revisa cada push y pull request. Al llegar a main, además publica en el servidor.
-# Mientras no exista la variable DEPLOY_PATH solo compila: no intenta publicar.
+# Mientras no exista DEPLOY_PATH solo compila: no intenta publicar.
 #
 # Settings > Secrets and variables > Actions
 #   Secrets: SSH_HOST, SSH_USER, SSH_KEY, SSH_KNOWN_HOSTS (los mismos nombres que en INCE Check)
-#   Variables de publicación:
+#   Lo demás puede ir como variable o como secret; si está en los dos, gana la variable.
+#   Publicación:
 #     DEPLOY_PATH = carpeta del proyecto en el servidor, sin diagonal final (/sysx/projects/inceconsultoria-landing). Ahí queda dist/.
 #     SITE_URL    = dirección pública (https://www.inceconsultoria.com.mx/). Al final se comprueba que ya sirva lo nuevo.
-#   Variables de la página: las VITE_* de .env.example, con los valores del .env del servidor.
+#   Página: las VITE_* de .env.example, con los valores del .env del servidor.
 #     Son públicas (quedan dentro del JavaScript). Sin las de contacto y cotización no se publica.
 #
 # Para regresar a la versión anterior, en el servidor y dentro de DEPLOY_PATH:
@@ -29,6 +30,20 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      publicar: ${{ steps.datos.outputs.publicar }}
+    env:
+      VITE_API_URL: ${{ vars.VITE_API_URL || secrets.VITE_API_URL }}
+      VITE_API_ENDPOINT: ${{ vars.VITE_API_ENDPOINT || secrets.VITE_API_ENDPOINT }}
+      VITE_PHONE_NUMBER: ${{ vars.VITE_PHONE_NUMBER || secrets.VITE_PHONE_NUMBER }}
+      VITE_WHATSAPP_NUMBER: ${{ vars.VITE_WHATSAPP_NUMBER || secrets.VITE_WHATSAPP_NUMBER }}
+      VITE_EMAIL: ${{ vars.VITE_EMAIL || secrets.VITE_EMAIL }}
+      VITE_SOCIAL_FACEBOOK: ${{ vars.VITE_SOCIAL_FACEBOOK || secrets.VITE_SOCIAL_FACEBOOK }}
+      VITE_SOCIAL_INSTAGRAM: ${{ vars.VITE_SOCIAL_INSTAGRAM || secrets.VITE_SOCIAL_INSTAGRAM }}
+      VITE_SOCIAL_LINKEDIN: ${{ vars.VITE_SOCIAL_LINKEDIN || secrets.VITE_SOCIAL_LINKEDIN }}
+      VITE_SOCIAL_TIKTOK: ${{ vars.VITE_SOCIAL_TIKTOK || secrets.VITE_SOCIAL_TIKTOK }}
+      VITE_TURNSTILE_SITEKEY: ${{ vars.VITE_TURNSTILE_SITEKEY || secrets.VITE_TURNSTILE_SITEKEY }}
+      VITE_REVIEWS_URL: ${{ vars.VITE_REVIEWS_URL || secrets.VITE_REVIEWS_URL }}
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -41,28 +56,22 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - name: Compilar
-        env:
-          VITE_API_URL: ${{ vars.VITE_API_URL }}
-          VITE_API_ENDPOINT: ${{ vars.VITE_API_ENDPOINT }}
-          VITE_PHONE_NUMBER: ${{ vars.VITE_PHONE_NUMBER }}
-          VITE_WHATSAPP_NUMBER: ${{ vars.VITE_WHATSAPP_NUMBER }}
-          VITE_EMAIL: ${{ vars.VITE_EMAIL }}
-          VITE_SOCIAL_FACEBOOK: ${{ vars.VITE_SOCIAL_FACEBOOK }}
-          VITE_SOCIAL_INSTAGRAM: ${{ vars.VITE_SOCIAL_INSTAGRAM }}
-          VITE_SOCIAL_LINKEDIN: ${{ vars.VITE_SOCIAL_LINKEDIN }}
-          VITE_SOCIAL_TIKTOK: ${{ vars.VITE_SOCIAL_TIKTOK }}
-          VITE_TURNSTILE_SITEKEY: ${{ vars.VITE_TURNSTILE_SITEKEY }}
-          VITE_REVIEWS_URL: ${{ vars.VITE_REVIEWS_URL }}
         run: pnpm build
-      - name: Revisar que estén las variables antes de publicar
-        if: github.ref == 'refs/heads/main' && vars.DEPLOY_PATH != ''
+      - name: Revisar los datos para publicar
+        id: datos
         env:
-          VARIABLES: ${{ toJSON(vars) }}
+          DEPLOY_PATH: ${{ vars.DEPLOY_PATH || secrets.DEPLOY_PATH }}
+          EN_MAIN: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
         run: |
-          for v in VITE_API_URL VITE_API_ENDPOINT VITE_PHONE_NUMBER VITE_WHATSAPP_NUMBER VITE_EMAIL VITE_TURNSTILE_SITEKEY; do
-            [ -n "$(jq -r --arg v "$v" '.[$v] // empty' <<< "$VARIABLES")" ] || { echo "::error::Falta la variable $v"; falta=1; }
+          falta=
+          for v in DEPLOY_PATH VITE_API_URL VITE_API_ENDPOINT VITE_PHONE_NUMBER VITE_WHATSAPP_NUMBER VITE_EMAIL VITE_TURNSTILE_SITEKEY; do
+            [ -n "${!v}" ] || falta="$falta $v"
           done
-          [ -z "$falta" ]
+          echo "Faltan:${falta:- ninguno}"
+          if [ "$EN_MAIN" = true ] && [ -n "$DEPLOY_PATH" ]; then
+            [ -z "$falta" ] || { echo "::error::No se publica porque falta:$falta"; exit 1; }
+            echo "publicar=si" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/upload-artifact@v4
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
@@ -72,14 +81,14 @@ jobs:
 
   deploy:
     needs: build
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.DEPLOY_PATH != ''
+    if: needs.build.outputs.publicar == 'si'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
       SSH_HOST: ${{ secrets.SSH_HOST }}
       SSH_USER: ${{ secrets.SSH_USER }}
-      DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
-      SITE_URL: ${{ vars.SITE_URL }}
+      DEPLOY_PATH: ${{ vars.DEPLOY_PATH || secrets.DEPLOY_PATH }}
+      SITE_URL: ${{ vars.SITE_URL || secrets.SITE_URL }}
     steps:
       - uses: actions/download-artifact@v4
         with:
