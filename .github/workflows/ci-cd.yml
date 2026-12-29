@@ -1,0 +1,113 @@
+# Revisa cada push y pull request. Al llegar a main, además publica en el servidor.
+# Mientras no exista la variable DEPLOY_PATH solo compila: no intenta publicar.
+#
+# Settings > Secrets and variables > Actions
+#   Secrets: SSH_HOST, SSH_USER, SSH_KEY, SSH_KNOWN_HOSTS (los mismos nombres que en INCE Check)
+#   Variables de publicación:
+#     DEPLOY_PATH = carpeta del proyecto en el servidor, sin diagonal final (/sysx/projects/inceconsultoria-landing). Ahí queda dist/.
+#     SITE_URL    = dirección pública (https://www.inceconsultoria.com.mx/). Al final se comprueba que ya sirva lo nuevo.
+#   Variables de la página: las VITE_* de .env.example, con los valores del .env del servidor.
+#     Son públicas (quedan dentro del JavaScript). Sin las de contacto y cotización no se publica.
+#
+# Para regresar a la versión anterior, en el servidor y dentro de DEPLOY_PATH:
+#   mv dist dist.fallida && mv dist.anterior dist
+name: CI/CD
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - name: Compilar
+        env:
+          VITE_API_URL: ${{ vars.VITE_API_URL }}
+          VITE_API_ENDPOINT: ${{ vars.VITE_API_ENDPOINT }}
+          VITE_PHONE_NUMBER: ${{ vars.VITE_PHONE_NUMBER }}
+          VITE_WHATSAPP_NUMBER: ${{ vars.VITE_WHATSAPP_NUMBER }}
+          VITE_EMAIL: ${{ vars.VITE_EMAIL }}
+          VITE_SOCIAL_FACEBOOK: ${{ vars.VITE_SOCIAL_FACEBOOK }}
+          VITE_SOCIAL_INSTAGRAM: ${{ vars.VITE_SOCIAL_INSTAGRAM }}
+          VITE_SOCIAL_LINKEDIN: ${{ vars.VITE_SOCIAL_LINKEDIN }}
+          VITE_SOCIAL_TIKTOK: ${{ vars.VITE_SOCIAL_TIKTOK }}
+          VITE_TURNSTILE_SITEKEY: ${{ vars.VITE_TURNSTILE_SITEKEY }}
+          VITE_REVIEWS_URL: ${{ vars.VITE_REVIEWS_URL }}
+        run: pnpm build
+      - name: Revisar que estén las variables antes de publicar
+        if: github.ref == 'refs/heads/main' && vars.DEPLOY_PATH != ''
+        env:
+          VARIABLES: ${{ toJSON(vars) }}
+        run: |
+          for v in VITE_API_URL VITE_API_ENDPOINT VITE_PHONE_NUMBER VITE_WHATSAPP_NUMBER VITE_EMAIL VITE_TURNSTILE_SITEKEY; do
+            [ -n "$(jq -r --arg v "$v" '.[$v] // empty' <<< "$VARIABLES")" ] || { echo "::error::Falta la variable $v"; falta=1; }
+          done
+          [ -z "$falta" ]
+      - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          name: dist
+          path: dist
+          retention-days: 7
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.DEPLOY_PATH != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SSH_HOST: ${{ secrets.SSH_HOST }}
+      SSH_USER: ${{ secrets.SSH_USER }}
+      DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
+      SITE_URL: ${{ vars.SITE_URL }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - name: Configurar SSH
+        env:
+          SSH_KEY: ${{ secrets.SSH_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          for v in SSH_HOST SSH_USER SSH_KEY SSH_KNOWN_HOSTS; do
+            [ -n "${!v}" ] || { echo "::error::Falta el secret $v"; exit 1; }
+          done
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_deploy && chmod 600 ~/.ssh/id_deploy
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+      - name: Subir y cambiar carpeta
+        run: |
+          SSH="ssh -i $HOME/.ssh/id_deploy -o BatchMode=yes"
+          HOST="$SSH_USER@$SSH_HOST"
+          rsync -az --delete -e "$SSH" dist/ "$HOST:$DEPLOY_PATH/dist.nuevo/"
+          $SSH "$HOST" "set -e; cd '$DEPLOY_PATH'; rm -rf dist.anterior; if [ -d dist ]; then mv dist dist.anterior; fi; mv dist.nuevo dist"
+      - name: Comprobar que la página ya sirve lo nuevo
+        if: env.SITE_URL != ''
+        run: |
+          for i in 1 2 3 4 5; do
+            if curl -fsSL -m 20 "$SITE_URL" -o servida.html && cmp -s servida.html dist/index.html; then echo "Publicada"; exit 0; fi
+            sleep 5
+          done
+          echo "::error::Los archivos se subieron, pero $SITE_URL no sirve la versión nueva: revisa que el root de nginx sea DEPLOY_PATH/dist"
+          exit 1
